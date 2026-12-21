@@ -38,10 +38,10 @@ jobs:
           args=()
           [ -n "$ANTHROPIC_API_KEY" ] && args+=("ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY")
           [ -n "$TWELVE_DATA_KEY" ] && args+=("TWELVE_DATA_KEY=$TWELVE_DATA_KEY")
-          if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$SUPABASE_PROJECT_REF" "${args[@]}"; fi
+          if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$SUPABASE_PROJECT_REF" --yes "${args[@]}"; fi
       - name: Deploy function
         if: steps.chk.outputs.ok == '1'
-        run: supabase functions deploy api --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api
+        run: supabase functions deploy api --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api --yes
       - name: Auth settings (site URL, instant sign-up)
         if: steps.chk.outputs.ok == '1'
         run: |
