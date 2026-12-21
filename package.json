@@ -1,0 +1,21 @@
+{
+  "name": "bigbang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BIGBANG Market Intelligence - trading app (Android APK + website)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "android:sync": "npm run build && npx cap sync android",
+    "serve": "npx --yes serve www"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "esbuild": "^0.28.2"
+  }
+}

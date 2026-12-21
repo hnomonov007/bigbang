@@ -1,0 +1,7 @@
+{
+  "appId": "com.bigbang.markets",
+  "appName": "BIGBANG",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
