@@ -1,6 +1,6 @@
 {
   "name": "bigbang",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "BIGBANG Market Intelligence - trading app (Android APK + website)",
   "scripts": {
@@ -9,9 +9,9 @@
     "serve": "npx --yes serve www"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.23.0",
     "@capacitor/android": "^9.2.0",
-    "@capacitor/core": "^9.2.0"
+    "@capacitor/core": "^9.2.0",
+    "@supabase/supabase-js": "^2.120.1"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",

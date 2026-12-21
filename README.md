@@ -9,15 +9,24 @@ Signal qoidasi: avval trend aniqlanadi, keyin Fibonacci (golden pocket 50–61.8
   1. APK yasaydi va **Releases** bo'limiga qo'yadi (`BIGBANG.apk`);
   2. saytni **GitHub Pages** ga chiqaradi.
 
-## Jonli narxlar
-- BTC/USD, ETH/USD — Binance'dan, kalit kerak emas.
-- Oltin, forex, indekslar — Twelve Data (bepul kalit: twelvedata.com).
-  Kalitni ilovada **Profil → Sozlamalar → Jonli ma'lumotlar va AI** ga kiriting.
+## Server (Supabase): login, AI va jonli narxlar
+Kalitlar ilova ichida emas, serverda saqlanadi. Foydalanuvchi hech qanday kalit kiritmaydi.
 
-## AI
-- Claude API kalitini (console.anthropic.com) o'sha joyga kiritsangiz, to'liq AI tahlil ishlaydi.
-- Kalitsiz ham oddiy qoidaga asoslangan tahlil (trend + Fibonacci) ishlaydi.
-- Kalitlar faqat sizning qurilmangizda saqlanadi.
+GitHub → Settings → Secrets and variables → Actions → **New repository secret** orqali qo'shiladi:
+
+| Secret | Qayerdan olinadi |
+|---|---|
+| `SUPABASE_PROJECT_REF` | Supabase loyiha manzilidagi kod: `https://<REF>.supabase.co` |
+| `SUPABASE_ANON_KEY` | Supabase → Project Settings → API Keys → publishable (anon) key |
+| `SUPABASE_ACCESS_TOKEN` | supabase.com/dashboard/account/tokens → Generate new token |
+| `ANTHROPIC_API_KEY` | platform.claude.com → API keys |
+| `TWELVE_DATA_KEY` | twelvedata.com → API keys |
+
+Keyin Actions → "Build APK + Site" → **Run workflow**. Server, sayt va APK avtomatik yangilanadi.
+
+- Kripto (BTC, ETH) Binance'dan, qolganlari server orqali Twelve Data'dan keladi.
+- Bepul Twelve Data tarifi daqiqasiga 8 so'rov beradi, server keshlab ishlatadi.
+- AI: har bir foydalanuvchiga kuniga 40 ta savol (`AI_DAILY_LIMIT` bilan o'zgartiriladi).
 
 ## Ishlab chiquvchi uchun
 ```
