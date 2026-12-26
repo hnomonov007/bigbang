@@ -9,13 +9,12 @@
 <script src="config.js"></script>
 <script src="app.bundle.js" defer></script>
 <meta name="claude:search" content="BIGBANG is a light, card-based trading app with a Markets home, a news carousel, Calculator, Journal and Signals tiles and a list of your markets with sparklines. Other tabs hold candlestick charts with Fibonacci signals, an AI analyst, an economic calendar and a profile, reached from a floating bottom tab bar. Looks like a clean iOS finance app.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f2f3f6;--card:#fff;--ink:#0b0d12;--dim:#6b7280;--line:#e8eaef;--blue:#2563eb;--orange:#f97316;--up:#10b981;--dn:#ef4444;--gold:#f59e0b;--sh:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-.n{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans Variable","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.n{font-family:"JetBrains Mono Variable",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
@@ -236,6 +235,38 @@ nav button.on svg{transform:translateY(-1px) scale(1.08)}
 #sheet{animation:none}#sheet.on .panel{animation:up .35s var(--ease)}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 
+/* ---- Ochilish animatsiyasi (telefonda) ---- */
+#intro{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:#0b1020;overflow:hidden;color:#fff;font-family:"Plus Jakarta Sans Variable",system-ui,sans-serif;touch-action:manipulation}
+.intro #intro{display:grid}.intro body{overflow:hidden}
+#intro.out{animation:inOut .5s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+@keyframes inOut{to{opacity:0;transform:scale(1.06)}}
+.in-c{position:relative;width:min(84vw,360px);display:grid;justify-items:center;margin-top:-6vh}
+.in-star{width:220px;height:220px;overflow:visible}
+.in-star *{transform-box:fill-box;transform-origin:center}
+.in-star .gl{animation:inGl 1.5s cubic-bezier(.16,1,.3,1) both}
+@keyframes inGl{0%{transform:scale(.75);opacity:.8}18%{transform:scale(.42);opacity:1}38%{transform:scale(1.7);opacity:1}100%{transform:scale(1);opacity:.85}}
+.in-star .co{animation:inCo 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes inCo{0%{transform:scale(1)}20%{transform:scale(.5)}42%{transform:scale(1.55)}100%{transform:scale(1)}}
+.in-star .ry line{stroke-dasharray:60;animation:inRy .9s .28s cubic-bezier(.16,1,.3,1) both}
+@keyframes inRy{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.in-star .ry{transform-box:view-box;animation:inSp 14s linear infinite}@keyframes inSp{to{transform:rotate(90deg)}}
+.in-star .wv{opacity:0;animation:inWv 1.2s .3s cubic-bezier(.16,1,.3,1) both}.in-star .wv.b{animation-delay:.44s}
+@keyframes inWv{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(5.2)}}
+.in-star .pt circle{opacity:0;animation:inPt 1.5s .28s cubic-bezier(.12,.9,.3,1) both}
+@keyframes inPt{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.in-w{margin-top:2px;font-weight:800;font-size:clamp(38px,12vw,50px);line-height:1;letter-spacing:.03em;display:flex}
+.in-w i{font-style:normal;display:inline-block;animation:inLt .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.55s + var(--i)*.045s)}
+.in-w i.o{background:linear-gradient(180deg,#ffd58a,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes inLt{from{opacity:0;transform:translateY(26px) scale(.86)}}
+.in-s{position:relative;margin-top:14px;font-size:clamp(13px,3.9vw,16px);font-weight:600;letter-spacing:.2em;margin-right:-.2em;white-space:nowrap;color:#9fb0cf;background:linear-gradient(100deg,#9fb0cf 38%,#fff 50%,#9fb0cf 62%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:inSb .9s 1s cubic-bezier(.16,1,.3,1) both,inSw 1.3s 1.35s ease-in-out both}
+@keyframes inSb{from{opacity:0;letter-spacing:.42em}}@keyframes inSw{from{background-position:120% 0}to{background-position:-20% 0}}
+.in-l{width:100%;height:74px;margin-top:26px;overflow:visible}
+.in-l .ln{fill:none;stroke:url(#inG);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:inLn 1.25s 1.05s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes inLn{to{stroke-dashoffset:0}}
+.in-l .ar{opacity:0;animation:inAr .7s 1.9s ease-out forwards}@keyframes inAr{to{opacity:1}}
+.in-l .dt{opacity:0;animation:inAr .25s 2.2s ease-out forwards}
+@media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}.in-star .wv,.in-star .pt{display:none}}
+
 /* ---- Logo ---- */
 .logo{display:flex;align-items:center;gap:12px;text-align:left;padding:4px 6px 4px 0;border-radius:18px}
 .mark{width:54px;height:54px;overflow:visible;flex:none}
@@ -350,8 +381,10 @@ html.dark .mlive{color:#34d399}
 .au-bg i:nth-child(3){width:220px;height:220px;background:#c4b5fd;top:40%;left:60%;opacity:.35}
 html.dark .au-bg i{opacity:.22}
 .au-card{position:relative;width:100%;max-width:420px;background:var(--card);border-radius:28px;padding:28px 24px 22px;box-shadow:var(--sh2);animation:vin .5s var(--ease)}
+.au-lang{width:max-content;margin:-6px -4px 14px auto;display:flex;gap:2px;background:var(--bg);border-radius:12px;padding:3px}
+.au-lang button{font-size:12px;font-weight:700;color:var(--dim);padding:7px 9px;border-radius:9px;min-height:32px}.au-lang button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
 .au-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.au-logo b{font:800 22px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.04em}.au-logo em,.ab-word em{font-style:normal;background:linear-gradient(90deg,#f97316,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.au-logo b{font:800 22px/1 "Plus Jakarta Sans Variable","PingFang SC","Noto Sans SC",sans-serif;letter-spacing:.04em}.au-logo em,.ab-word em{font-style:normal;background:linear-gradient(90deg,#f97316,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .au-card h1{font-size:28px;margin:0 0 4px}
 .au-card .greet{font-size:15px;margin:0 0 18px}
 .au-f{display:grid;gap:12px}
@@ -382,6 +415,11 @@ html.dark .au-bg i{opacity:.22}
 .ab-f{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--sh)}
 .ab-f .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:10px}
 .ab-f b{display:block;font-size:15px}.ab-f p{margin:4px 0 0;color:var(--dim);font-size:13px;line-height:1.5}
+.ceo{position:relative;overflow:hidden;margin-top:12px;border-radius:24px;padding:22px 20px 58px;color:#fff;background:#0b1020;display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center;box-shadow:var(--sh)}
+.ceo-l{position:absolute;inset:auto 0 0 0;width:100%;height:44px;opacity:.55}.ceo-l path{fill:none;stroke:#fbbf24;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ceo-m{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:21px;letter-spacing:.02em;color:#0b1020;background:linear-gradient(145deg,#ffe7b0,#f5b73c 60%,#d98a12)}
+.ceo-k{display:block;font-size:13px;color:#fbd38d;font-weight:600}.ceo b{font-size:21px;font-weight:800;line-height:1.25}
+.ceo p{position:relative;grid-column:1/-1;margin:12px 0 0;font-size:15px;line-height:1.6;color:#cfd6e4}
 .ab-steps{display:grid;gap:0;padding:6px 18px}
 .ab-st{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.ab-st:first-child{border-top:0}
 .ab-st .nb{width:34px;height:34px;border-radius:50%;background:#eef2ff;color:var(--blue);display:grid;place-items:center;font-weight:800}
@@ -398,6 +436,27 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="in-c">
+ <svg class="in-star" viewBox="0 0 220 220"><defs><radialGradient id="inH"><stop offset="0" stop-color="#ffc45c" stop-opacity=".75"/><stop offset=".45" stop-color="#f59e0b" stop-opacity=".28"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="inG" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#34d399"/></linearGradient><linearGradient id="inA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24" stop-opacity=".22"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></linearGradient></defs>
+  <circle class="gl" cx="110" cy="110" r="76" fill="url(#inH)"/><circle class="wv" cx="110" cy="110" r="30" fill="none" stroke="#ffd77a" stroke-width="1.4"/><circle class="wv b" cx="110" cy="110" r="30" fill="none" stroke="#6ea8ff" stroke-width="1"/>
+  <g class="pt"><circle cx="110" cy="110" r="1.6" fill="#ffd77a" style="--x:90px;--y:0px"/><circle cx="110" cy="110" r="2.3" fill="#fff4dc" style="--x:-94px;--y:86px"/><circle cx="110" cy="110" r="1.2" fill="#6ea8ff" style="--x:14px;--y:-163px"/><circle cx="110" cy="110" r="1.6" fill="#f97316" style="--x:55px;--y:72px"/><circle cx="110" cy="110" r="2.3" fill="#ffd77a" style="--x:-126px;--y:-22px"/><circle cx="110" cy="110" r="1.2" fill="#fff4dc" style="--x:139px;--y:-89px"/><circle cx="110" cy="110" r="1.6" fill="#6ea8ff" style="--x:-24px;--y:89px"/><circle cx="110" cy="110" r="2.3" fill="#f97316" style="--x:-59px;--y:-114px"/><circle cx="110" cy="110" r="1.2" fill="#ffd77a" style="--x:156px;--y:57px"/><circle cx="110" cy="110" r="1.6" fill="#fff4dc" style="--x:-86px;--y:35px"/><circle cx="110" cy="110" r="2.3" fill="#6ea8ff" style="--x:55px;--y:-118px"/><circle cx="110" cy="110" r="1.2" fill="#f97316" style="--x:50px;--y:159px"/><circle cx="110" cy="110" r="1.6" fill="#ffd77a" style="--x:-81px;--y:-47px"/><circle cx="110" cy="110" r="2.3" fill="#fff4dc" style="--x:128px;--y:-28px"/><circle cx="110" cy="110" r="1.2" fill="#6ea8ff" style="--x:-97px;--y:137px"/><circle cx="110" cy="110" r="1.6" fill="#f97316" style="--x:-12px;--y:-94px"/><circle cx="110" cy="110" r="2.3" fill="#ffd77a" style="--x:101px;--y:85px"/><circle cx="110" cy="110" r="1.2" fill="#fff4dc" style="--x:-169px;--y:7px"/><circle cx="110" cy="110" r="1.6" fill="#6ea8ff" style="--x:68px;--y:-68px"/><circle cx="110" cy="110" r="2.3" fill="#f97316" style="--x:-6px;--y:133px"/><circle cx="110" cy="110" r="1.2" fill="#ffd77a" style="--x:-109px;--y:-131px"/><circle cx="110" cy="110" r="1.6" fill="#fff4dc" style="--x:96px;--y:13px"/><circle cx="110" cy="110" r="2.3" fill="#6ea8ff" style="--x:-110px;--y:77px"/><circle cx="110" cy="110" r="1.2" fill="#f97316" style="--x:38px;--y:-167px"/><circle cx="110" cy="110" r="1.6" fill="#ffd77a" style="--x:49px;--y:85px"/><circle cx="110" cy="110" r="2.3" fill="#fff4dc" style="--x:-129px;--y:-41px"/><circle cx="110" cy="110" r="1.2" fill="#6ea8ff" style="--x:156px;--y:-72px"/><circle cx="110" cy="110" r="1.6" fill="#f97316" style="--x:-38px;--y:91px"/><circle cx="110" cy="110" r="2.3" fill="#ffd77a" style="--x:-46px;--y:-128px"/><circle cx="110" cy="110" r="1.2" fill="#fff4dc" style="--x:153px;--y:80px"/><circle cx="110" cy="110" r="1.6" fill="#6ea8ff" style="--x:-97px;--y:25px"/><circle cx="110" cy="110" r="2.3" fill="#f97316" style="--x:74px;--y:-115px"/><circle cx="110" cy="110" r="1.2" fill="#ffd77a" style="--x:29px;--y:171px"/><circle cx="110" cy="110" r="1.6" fill="#fff4dc" style="--x:-80px;--y:-62px"/><circle cx="110" cy="110" r="2.3" fill="#6ea8ff" style="--x:138px;--y:-11px"/><circle cx="110" cy="110" r="1.2" fill="#f97316" style="--x:-119px;--y:128px"/></g><g class="ry" stroke="#ffd77a" stroke-linecap="round" style="transform-origin:110px 110px"><line x1="129.0" y1="110.0" x2="168.0" y2="110.0" stroke-width="2.4"/><line x1="127.6" y1="117.3" x2="146.0" y2="124.9" stroke-width="1.5"/><line x1="123.4" y1="123.4" x2="151.0" y2="151.0" stroke-width="2.4"/><line x1="117.3" y1="127.6" x2="124.9" y2="146.0" stroke-width="1.5"/><line x1="110.0" y1="129.0" x2="110.0" y2="168.0" stroke-width="2.4"/><line x1="102.7" y1="127.6" x2="95.1" y2="146.0" stroke-width="1.5"/><line x1="96.6" y1="123.4" x2="69.0" y2="151.0" stroke-width="2.4"/><line x1="92.4" y1="117.3" x2="74.0" y2="124.9" stroke-width="1.5"/><line x1="91.0" y1="110.0" x2="52.0" y2="110.0" stroke-width="2.4"/><line x1="92.4" y1="102.7" x2="74.0" y2="95.1" stroke-width="1.5"/><line x1="96.6" y1="96.6" x2="69.0" y2="69.0" stroke-width="2.4"/><line x1="102.7" y1="92.4" x2="95.1" y2="74.0" stroke-width="1.5"/><line x1="110.0" y1="91.0" x2="110.0" y2="52.0" stroke-width="2.4"/><line x1="117.3" y1="92.4" x2="124.9" y2="74.0" stroke-width="1.5"/><line x1="123.4" y1="96.6" x2="151.0" y2="69.0" stroke-width="2.4"/><line x1="127.6" y1="102.7" x2="146.0" y2="95.1" stroke-width="1.5"/></g>
+  <circle class="co" cx="110" cy="110" r="19.5" fill="#fff8e7"/><circle class="co" cx="110" cy="110" r="10.5" fill="#2563eb"/></svg>
+ <div class="in-w"><i class="" style="--i:0">B</i><i class="" style="--i:1">I</i><i class="" style="--i:2">G</i><i class="o" style="--i:3">B</i><i class="o" style="--i:4">A</i><i class="o" style="--i:5">N</i><i class="o" style="--i:6">G</i></div><div class="in-s">MARKET INTELLIGENCE</div>
+ <svg class="in-l" viewBox="0 0 300 74"><path class="ar" d="M0 62 L26 54 L46 59 L74 40 L98 47 L128 30 L152 38 L186 20 L212 29 L246 12 L272 19 L300 5 L300 74 L0 74 Z" fill="url(#inA)"/><path class="ln" pathLength="1" d="M0 62 L26 54 L46 59 L74 40 L98 47 L128 30 L152 38 L186 20 L212 29 L246 12 L272 19 L300 5"/><g class="dt"><circle cx="300" cy="5" r="9" fill="#34d399" opacity=".25"/><circle cx="300" cy="5" r="4" fill="#34d399"/></g></svg>
+</div></div>
+<script>
+// Telefonda ilova har ochilganda bir marta ko'rinadi; bosilsa darhol yopiladi.
+(function(){var d=document.documentElement,el=document.getElementById('intro'),seen=false;
+ try{seen=sessionStorage.getItem('bb_intro')==='1'}catch(e){}
+ var phone=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||innerWidth<=820;
+ if(seen||!phone){el.remove();return}
+ try{sessionStorage.setItem('bb_intro','1')}catch(e){}
+ d.classList.add('intro');
+ var done=false,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function end(){if(done)return;done=true;d.classList.remove('intro');el.style.display='grid';el.classList.add('out');setTimeout(function(){el.remove()},520)}
+ el.addEventListener('click',end);setTimeout(end,calm?900:2750);
+})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gHalo"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient><radialGradient id="gCore"><stop offset="0" stop-color="#fff"/><stop offset=".32" stop-color="#ffe0a3"/><stop offset=".62" stop-color="#f97316"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient></defs></svg>
 
 <div class="sbar" id="sbar">Markets</div><div id="toast" role="status" aria-live="polite"></div>
@@ -458,7 +517,7 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
 <section class="view" id="v-ai">
  <div class="aih" style="margin-top:18px"><div class="orb"></div><div><h1 style="margin:0">BIGBANG AI</h1><div class="greet" style="margin:0" id="aiSym"></div></div></div>
  <div id="log"><div class="msg a" data-t="ai_hello"></div></div>
- <div class="quick"><button type="button" data-q="analiz" data-t="q_analiz"></button><button type="button" data-q="signal" data-t="q_signal"></button><button type="button" data-q="news" data-t="q_news"></button><button type="button" data-q="sr">Support / Resistance</button><button type="button" data-q="risk" data-t="q_risk"></button></div>
+ <div class="quick"><button type="button" data-q="analiz" data-t="q_analiz"></button><button type="button" data-q="signal" data-t="q_signal"></button><button type="button" data-q="news" data-t="q_news"></button><button type="button" data-q="sr" data-t="q_sr">Support / Resistance</button><button type="button" data-q="risk" data-t="q_risk"></button></div>
  <form class="ask" id="ask"><input id="q" data-tp="ask_ph" autocomplete="off" aria-label="AI"><button class="btn" type="submit" data-t="send"></button></form>
  <p class="note" data-t="not_advice"></p>
 </section>
@@ -499,6 +558,7 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
   <button class="li" type="button" data-lang="uz"><span class="flag">UZ</span><span class="lt">O'zbekcha</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
   <button class="li" type="button" data-lang="en"><span class="flag">EN</span><span class="lt">English</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
   <button class="li" type="button" data-lang="ru"><span class="flag">RU</span><span class="lt">Русский</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <button class="li" type="button" data-lang="zh"><span class="flag">中</span><span class="lt">简体中文</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
  </div>
  <h3 class="gh" data-t="theme"></h3>
  <div class="themes" id="themeSeg">
@@ -520,7 +580,7 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
  <div class="ver">
   <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="url(#gHalo)"/><g stroke="#f97316" stroke-width="2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M8.7 31.3l4.2-4.2M27.1 12.9l4.2-4.2"/></g><circle cx="20" cy="20" r="7" fill="url(#gCore)"/></svg>
   <b>BIGBANG Market Intelligence</b>
-  <span><span data-t="version"></span> 1.1.2 · build 2026.12.27</span>
+  <span><span data-t="version"></span> 1.2.0 · build 2026.12.27</span>
   <span>© 2026 BIGBANG</span>
  </div>
 </section>
@@ -536,9 +596,15 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
   <h1 class="ab-word">BIG<em>BANG</em></h1>
   <p class="ab-sub">Market Intelligence</p>
   <p class="ab-tag" data-t="ab_tag"></p>
-  <div class="ab-chips"><span><span data-t="version"></span> 1.1.2</span><span>build 2026.12.27</span><span id="abPlat"></span></div>
+  <div class="ab-chips"><span><span data-t="version"></span> 1.2.0</span><span>build 2026.12.27</span><span id="abPlat"></span></div>
  </div>
  <div class="card ab-mission"><span class="ab-k" data-t="ab_mission_t"></span><p data-t="ab_mission"></p></div>
+ <div class="ceo">
+  <svg class="ceo-l" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74 L34 66 L62 70 L96 48 L128 55 L164 34 L196 42 L232 22 L262 28 L320 6"/></svg>
+  <div class="ceo-m" aria-hidden="true">NH</div>
+  <div><span class="ceo-k" data-t="ceo_t"></span><b>Nomonov Husniddin</b></div>
+  <p data-t="ceo_bio"></p>
+ </div>
  <h2 data-t="ab_what"></h2>
  <div class="ab-grid" id="abGrid"></div>
  <h2 data-t="ab_how"></h2>
@@ -618,12 +684,13 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
 <div id="auth" hidden>
  <div class="au-bg" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="au-card">
+  <div class="au-lang" id="auLang" role="group" aria-label="Language"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="zh">中文</button></div>
   <div class="au-logo"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="url(#gHalo)"/><g stroke-linecap="round" stroke-width="2.6"><path stroke="#f97316" d="M32 6v10M32 48v10M6 32h10M48 32h10"/><path stroke="#3b82f6" d="M13.6 13.6l7 7M43.4 43.4l7 7M13.6 50.4l7-7M43.4 20.6l7-7"/></g><circle cx="32" cy="32" r="13" fill="url(#gCore)"/><circle cx="32" cy="32" r="3.6" fill="#fff"/></svg><b>BIG<em>BANG</em></b></div>
   <h1 id="auT"></h1>
   <p class="greet" id="auS"></p>
   <form id="auF" class="au-f" novalidate>
    <label id="auNameL"><span data-t="name"></span><input id="auName" autocomplete="name" maxlength="40"></label>
-   <label id="auEmailL"><span>Email</span><input id="auEmail" type="email" autocomplete="email" inputmode="email"></label>
+   <label id="auEmailL"><span data-t="email">Email</span><input id="auEmail" type="email" autocomplete="email" inputmode="email"></label>
    <label id="auPassL"><span data-t="password"></span><input id="auPass" type="password" autocomplete="current-password"></label>
    <button class="btn" id="auBtn" type="submit"></button>
    <p class="au-msg" id="auMsg" role="status"></p>
@@ -641,6 +708,8 @@ const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.class
 const store={get(k,d){try{const v=localStorage.getItem('bb_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('bb_'+k,JSON.stringify(v))}catch{}}};
 // ---------- Til (i18n) ----------
 const DICT={
+email:['Email','Email','Email'],at_mkt:['bozor narxi','market price','по рынку'],ch_open:['chart ochiq','chart open','график открыт'],sources:['Manbalar','Sources','Источники'],bull:['Bullish','Bullish','Бычий'],bear:['Bearish','Bearish','Медвежий'],q_sr:['Support / Resistance','Support / Resistance','Поддержка / Сопротивление'],
+ceo_t:['Asoschi va CEO','Founder & CEO','Основатель и CEO'],ceo_bio:["BIGBANG — Market Intelligence asoschisi, mahsulot g'oyasi va rivojiga rahbarlik qiladi. Shuningdek, International Financial Institution Group (IFIG) asoschisi va bosh direktori.",'Founder of BIGBANG — Market Intelligence, leading its vision and development. Also Founder and CEO of the International Financial Institution Group (IFIG).','Основатель BIGBANG — Market Intelligence, руководит видением и развитием продукта. Также основатель и генеральный директор International Financial Institution Group (IFIG).'],
 account:['Hisob','Account','Аккаунт'],logout:['Hisobdan chiqish','Sign out','Выйти'],password:['Parol','Password','Пароль'],forgot:['Parolni unutdingizmi?','Forgot password?','Забыли пароль?'],
 au_in_t:['Xush kelibsiz','Welcome back','С возвращением'],au_in_s:['BIGBANG hisobingizga kiring','Sign in to your BIGBANG account','Войдите в аккаунт BIGBANG'],au_in_b:['Kirish','Sign in','Войти'],
 au_up_t:['Hisob yaratish','Create account','Создать аккаунт'],au_up_s:["Bepul ro'yxatdan o'ting va AI tahlilchidan foydalaning",'Sign up free and use the AI analyst','Бесплатная регистрация и доступ к ИИ-аналитику'],au_up_b:["Ro'yxatdan o'tish",'Sign up','Зарегистрироваться'],
@@ -662,9 +731,9 @@ ab_mission_t:['Maqsadimiz','Our mission','Наша миссия'],
 ab_mission:["Professional treyderlar ishlatadigan tahlil vositalarini har bir inson uchun oddiy va tushunarli qilish. BIGBANG jonli narxlar, grafik, sun'iy intellekt va iqtisodiy kalendarni bitta ilovaga jamlaydi.",'To make professional-grade market analysis simple and clear for everyone. BIGBANG brings live prices, charts, artificial intelligence and the economic calendar together in one app.','Сделать профессиональный анализ рынка простым и понятным для каждого. BIGBANG объединяет живые цены, графики, искусственный интеллект и экономический календарь в одном приложении.'],
 ab_what:['Nimalar qila oladi','What it does','Что умеет'],
 ab_feats:[
- [['📈','Jonli bozor',"Oltin, valyutalar, neft, indekslar va kriptovalyuta narxlari real vaqtda"],['🕯️','Professional grafik','Sham grafik M15–D1, EMA 20/50/200, RSI va ATR'],['🎯','Fibonacci signallar',"Avval trend, keyin Fibonacci: entry, stop loss va 3 ta take profit"],['🤖','AI tahlilchi',"Ochiq chartni tahlil qiladi, narxlarni biladi, har qanday savolingizga javob beradi"],['🗓️','Iqtisodiy kalendar',"Haftaning muhim voqealari va ularning ta'siri"],['🧮','Risk vositalari','Lot kalkulyatori va savdo kundaligi']],
- [['📈','Live markets','Gold, currencies, oil, indices and crypto prices in real time'],['🕯️','Pro charts','Candles M15–D1, EMA 20/50/200, RSI and ATR'],['🎯','Fibonacci signals','Trend first, then Fibonacci: entry, stop loss and 3 take profits'],['🤖','AI analyst','Reads the open chart, knows prices and answers any question'],['🗓️','Economic calendar',"The week's key events and their impact"],['🧮','Risk tools','Lot calculator and trading journal']],
- [['📈','Живой рынок','Золото, валюты, нефть, индексы и криптовалюты в реальном времени'],['🕯️','Профи-графики','Свечи M15–D1, EMA 20/50/200, RSI и ATR'],['🎯','Сигналы Фибоначчи','Сначала тренд, затем Фибоначчи: вход, стоп-лосс и 3 тейк-профита'],['🤖','ИИ-аналитик','Читает открытый график, знает цены и отвечает на любой вопрос'],['🗓️','Экономический календарь','Главные события недели и их влияние'],['🧮','Риск-инструменты','Калькулятор лота и торговый дневник']]],
+ [['📈','Jonli bozor',"Oltin, kumush, valyutalar, neft va kriptovalyuta narxlari real vaqtda"],['🕯️','Professional grafik','Sham grafik M15–D1, EMA 20/50/200, RSI va ATR'],['🎯','Fibonacci signallar',"Avval trend, keyin Fibonacci: entry, stop loss va 3 ta take profit"],['🤖','AI tahlilchi',"Ochiq chartni tahlil qiladi, narxlarni biladi, har qanday savolingizga javob beradi"],['🗓️','Iqtisodiy kalendar',"Haftaning muhim voqealari va ularning ta'siri"],['🧮','Risk vositalari','Lot kalkulyatori va savdo kundaligi']],
+ [['📈','Live markets','Gold, silver, currencies, oil and crypto prices in real time'],['🕯️','Pro charts','Candles M15–D1, EMA 20/50/200, RSI and ATR'],['🎯','Fibonacci signals','Trend first, then Fibonacci: entry, stop loss and 3 take profits'],['🤖','AI analyst','Reads the open chart, knows prices and answers any question'],['🗓️','Economic calendar',"The week's key events and their impact"],['🧮','Risk tools','Lot calculator and trading journal']],
+ [['📈','Живой рынок','Золото, серебро, валюты, нефть и криптовалюты в реальном времени'],['🕯️','Профи-графики','Свечи M15–D1, EMA 20/50/200, RSI и ATR'],['🎯','Сигналы Фибоначчи','Сначала тренд, затем Фибоначчи: вход, стоп-лосс и 3 тейк-профита'],['🤖','ИИ-аналитик','Читает открытый график, знает цены и отвечает на любой вопрос'],['🗓️','Экономический календарь','Главные события недели и их влияние'],['🧮','Риск-инструменты','Калькулятор лота и торговый дневник']]],
 ab_how:['Signal qanday tug\'iladi','How a signal is born','Как рождается сигнал'],
 ab_steps:[
  [['Trend',"EMA 20/50/200 va narx strukturasi bo'yicha bozor yo'nalishi aniqlanadi."],['Impuls',"Oxirgi kuchli harakat (impuls to'lqini) topiladi."],['Fibonacci',"Impulsga Fibonacci tortiladi, 50–61.8% golden pocket zonasi belgilanadi."],['Signal',"Entry, 78.6% ortida stop loss, TP1/TP2/TP3 va risk:reward hisoblanadi."]],
@@ -697,9 +766,9 @@ about_disc:["Ogohlantirish: BIGBANG tahlil vositasi, moliyaviy maslahat emas. Ha
 feat_list:[["Market Watch va mini grafiklar","Sham grafik M15–D1","EMA 20/50/200, RSI, ATR","Avto trend va Fibonachi","Entry, SL va 3 ta TP","AI tahlilchi","Iqtisodiy kalendar","Lot kalkulyatori","Savdo kundaligi"],["Market watch with sparklines","Candlestick charts M15–D1","EMA 20/50/200, RSI, ATR","Auto trend and Fibonacci","Entry, SL and 3 TPs","AI analyst","Economic calendar","Lot calculator","Trade journal"],["Обзор рынка с мини-графиками","Свечные графики M15–D1","EMA 20/50/200, RSI, ATR","Авто-тренд и Фибоначчи","Вход, SL и 3 TP","ИИ-аналитик","Экономический календарь","Калькулятор лота","Дневник сделок"]],
 faq_sub:["Ko'p beriladigan savollar",'Frequently asked questions','Частые вопросы'],
 faq_items:[
- [["Signallar qanday hisoblanadi?","Avval EMA 20/50/200 va narx strukturasi bo'yicha trend aniqlanadi. Keyin oxirgi impuls to'lqiniga Fibonachi tortiladi: entry 50–61.8% (golden pocket), SL 78.6% ortida, TP 0%, 127.2% va 161.8%."],["Narxlar real vaqtdami?","Ha. Kriptovalyuta narxlari har bir necha soniyada, oltin, valyuta, neft va indekslar har daqiqada yangilanadi. LIVE belgisi jonli narxni bildiradi."],["AI qanday ishlaydi?","AI ochiq chartning shamlari, indikatorlari va Fibonachi darajalarini oladi va tahlil yozadi. \"Yangiliklar ta'siri\" internetdan so'nggi yangiliklarni qidiradi."],["Lot qanday hisoblanadi?","Lot = risk summasi ÷ (SL masofasi × kontrakt hajmi). Brokeringizdagi kontrakt hajmi farq qilishi mumkin."],["Ma'lumotlarim qayerda saqlanadi?","Profil, Journal va sozlamalar faqat shu qurilmadagi brauzerda saqlanadi."],["Bu moliyaviy maslahatmi?","Yo'q. BIGBANG tahlil vositasi. Har bir savdo qarorini o'zingiz qabul qilasiz."]],
- [["How are signals calculated?","First the trend is found from EMA 20/50/200 and price structure. Then Fibonacci is drawn on the last impulse wave: entry at 50–61.8% (golden pocket), SL beyond 78.6%, TP at 0%, 127.2% and 161.8%."],["Are prices real time?","Yes. Crypto updates every few seconds; gold, currencies, oil and indices every minute. The LIVE badge marks real-time prices."],["How does the AI work?","The AI reads the open chart's candles, indicators and Fibonacci levels and writes an analysis. \"News impact\" searches the web for the latest news."],["How is the lot size calculated?","Lot = risk amount ÷ (SL distance × contract size). Your broker's contract size may differ."],["Where is my data stored?","Profile, journal and settings are stored only in this device's browser."],["Is this financial advice?","No. BIGBANG is an analysis tool. You make every trading decision yourself."]],
- [["Как рассчитываются сигналы?","Сначала тренд определяется по EMA 20/50/200 и структуре цены. Затем на последнюю импульсную волну строится Фибоначчи: вход 50–61.8% (golden pocket), SL за 78.6%, TP 0%, 127.2% и 161.8%."],["Цены в реальном времени?","Да. Криптовалюты обновляются каждые несколько секунд, золото, валюты, нефть и индексы каждую минуту. Метка LIVE означает живую цену."],["Как работает ИИ?","ИИ берёт свечи, индикаторы и уровни Фибоначчи открытого графика и пишет анализ. «Влияние новостей» ищет свежие новости в интернете."],["Как считается лот?","Лот = сумма риска ÷ (расстояние до SL × размер контракта). У вашего брокера размер контракта может отличаться."],["Где хранятся мои данные?","Профиль, журнал и настройки хранятся только в браузере этого устройства."],["Это финансовая рекомендация?","Нет. BIGBANG — инструмент анализа. Все торговые решения вы принимаете сами."]]],
+ [["Signallar qanday hisoblanadi?","Avval EMA 20/50/200 va narx strukturasi bo'yicha trend aniqlanadi. Keyin oxirgi impuls to'lqiniga Fibonachi tortiladi: entry 50–61.8% (golden pocket), SL 78.6% ortida, TP 0%, 127.2% va 161.8%."],["Narxlar real vaqtdami?","Ha. Kriptovalyuta har bir necha soniyada, oltin va valyutalar taxminan har daqiqada yangilanadi; kumush va neft Binance fyuchers narxidan olinadi. LIVE belgisi jonli narxni bildiradi. Indekslar uchun hozircha jonli narx yo'q."],["AI qanday ishlaydi?","AI ochiq chartning shamlari, indikatorlari va Fibonachi darajalarini oladi va tahlil yozadi. \"Yangiliklar ta'siri\" internetdan so'nggi yangiliklarni qidiradi."],["Lot qanday hisoblanadi?","Lot = risk summasi ÷ (SL masofasi × kontrakt hajmi). Brokeringizdagi kontrakt hajmi farq qilishi mumkin."],["Ma'lumotlarim qayerda saqlanadi?","Savdo kundaligi va sozlamalar faqat shu qurilmada saqlanadi. Hisob ismi va email himoyalangan serverda turadi."],["Bu moliyaviy maslahatmi?","Yo'q. BIGBANG tahlil vositasi. Har bir savdo qarorini o'zingiz qabul qilasiz."]],
+ [["How are signals calculated?","First the trend is found from EMA 20/50/200 and price structure. Then Fibonacci is drawn on the last impulse wave: entry at 50–61.8% (golden pocket), SL beyond 78.6%, TP at 0%, 127.2% and 161.8%."],["Are prices real time?","Yes. Crypto updates every few seconds, gold and currencies about every minute; silver and oil use Binance futures prices. The LIVE badge marks real-time prices. Indices have no live price yet."],["How does the AI work?","The AI reads the open chart's candles, indicators and Fibonacci levels and writes an analysis. \"News impact\" searches the web for the latest news."],["How is the lot size calculated?","Lot = risk amount ÷ (SL distance × contract size). Your broker's contract size may differ."],["Where is my data stored?","Your journal and settings are stored only on this device. Your account name and email are kept on a secure server."],["Is this financial advice?","No. BIGBANG is an analysis tool. You make every trading decision yourself."]],
+ [["Как рассчитываются сигналы?","Сначала тренд определяется по EMA 20/50/200 и структуре цены. Затем на последнюю импульсную волну строится Фибоначчи: вход 50–61.8% (golden pocket), SL за 78.6%, TP 0%, 127.2% и 161.8%."],["Цены в реальном времени?","Да. Криптовалюты обновляются каждые несколько секунд, золото и валюты примерно раз в минуту; серебро и нефть берутся по ценам фьючерсов Binance. Метка LIVE означает живую цену. Для индексов живой цены пока нет."],["Как работает ИИ?","ИИ берёт свечи, индикаторы и уровни Фибоначчи открытого графика и пишет анализ. «Влияние новостей» ищет свежие новости в интернете."],["Как считается лот?","Лот = сумма риска ÷ (расстояние до SL × размер контракта). У вашего брокера размер контракта может отличаться."],["Где хранятся мои данные?","Журнал и настройки хранятся только на этом устройстве. Имя и email аккаунта хранятся на защищённом сервере."],["Это финансовая рекомендация?","Нет. BIGBANG — инструмент анализа. Все торговые решения вы принимаете сами."]]],
 help_t:['Yordam kerakmi?','Need help?','Нужна помощь?'],help_s:["Savolingizni BIGBANG AI ga yozing, u darhol javob beradi.",'Ask BIGBANG AI, it answers right away.','Задайте вопрос BIGBANG AI, он ответит сразу.'],help_btn:["AI ga so'rash",'Ask AI','Спросить ИИ'],
 calc_long:['Risk asosida lot hajmini hisoblash','Calculate lot size from your risk','Расчёт объёма лота по риску'],symbol:['Simvol','Symbol','Символ'],fill_signal:["Joriy signal narxlarini qo'yish",'Use current signal prices','Подставить цены сигнала'],
 journal_long:['Har bir savdoni yozib boring, natijangiz shu yerda','Log every trade, your results live here','Записывайте каждую сделку, результаты здесь'],new_trade:['Yangi savdo','New trade','Новая сделка'],side:["Yo'nalish",'Side','Направление'],note:['Izoh','Note','Заметка'],note_ph:['Masalan: 61.8% dan kirdim','E.g. entered at 61.8%','Например: вошёл от 61.8%'],save:['Saqlash','Save','Сохранить'],trades:['Savdolar','Trades','Сделки'],
@@ -733,17 +802,58 @@ keys_note:["Kalitlar faqat shu qurilmada saqlanadi. Twelve Data: oltin, kumush, 
 keys_saved:['Saqlandi, narxlar yuklanmoqda','Saved, loading prices','Сохранено, загружаем цены'],
 no_live:["Jonli narx yo'q",'No live price','Нет живой цены'],wait_live:['Jonli narx yuklanmoqda…','Loading live price…','Загрузка живой цены…'],no_live_s:["Bu bozor uchun bepul jonli narx manbasi yo'q. Taxminiy narx ko'rsatilmaydi.",'There is no free live source for this market. Simulated prices are not shown.','Для этого рынка нет бесплатного источника живых цен. Примерные цены не показываются.'],
 live_on:['Jonli bozorlar','Live markets','Онлайн рынки'],live_off:["Jonli ma'lumot yo'q",'No live data','Нет онлайн-данных'],
-offline_note:["Bu ilovaning o'zi hisoblagan tahlil. To'liq AI tahlil uchun Sozlamalarga Claude API kalitini kiriting.",'This analysis was computed by the app itself. Add a Claude API key in Settings for full AI analysis.','Этот анализ рассчитан самим приложением. Для полного ИИ-анализа добавьте ключ Claude API в настройках.'],
+offline_note:["Bu tahlilni ilovaning o'zi hisobladi, AI hozir ishlamayapti.",'This analysis was computed by the app itself. The AI is unavailable right now.','Этот анализ рассчитан самим приложением, ИИ сейчас недоступен.'],
 lang_name:["o'zbek tilida (lotin yozuvida)",'in English','на русском языке'],disc_line:['Bu moliyaviy maslahat emas.','This is not financial advice.','Это не финансовая рекомендация.']
 };
-const LANGS=['uz','en','ru'];
+// 简体中文
+const ZH={
+email:'邮箱',at_mkt:'市价',ch_open:'图表已打开',sources:'来源',bull:'看涨',bear:'看跌',q_sr:'支撑 / 阻力',
+account:'账户',logout:'退出登录',password:'密码',forgot:'忘记密码？',
+au_in_t:'欢迎回来',au_in_s:'登录您的 BIGBANG 账户',au_in_b:'登录',au_up_t:'创建账户',au_up_s:'免费注册，即可使用 AI 分析师',au_up_b:'注册',
+au_rs_t:'重置密码',au_rs_s:'我们会向您的邮箱发送重置链接',au_rs_b:'发送链接',au_np_t:'新密码',au_np_s:'请输入您的新密码',au_np_b:'保存',
+au_no_acc:'还没有账户？',au_has_acc:'已有账户？',au_back:'返回登录',
+au_bad_email:'请输入有效的邮箱地址',au_bad_pass:'密码至少需要 8 个字符',au_need_name:'请输入您的姓名',au_wrong:'邮箱或密码错误',au_exists:'该邮箱已注册',
+au_confirm:'确认邮件已发送。请打开邮件中的链接，然后在此登录。',au_not_conf:'邮箱尚未确认，请查看收件箱。',au_sent:'链接已发送，请查看收件箱。',au_pass_ok:'密码已更新',au_net:'请检查网络连接',au_many:'尝试次数过多，请稍后再试。',
+auth_disc:'继续即表示您知悉 BIGBANG 是分析工具，不提供投资建议。',signed_out:'已退出登录',demo_mode:'服务器未连接',login_for_ai:'请先登录再使用 AI。',
+total_limit:'今日应用的 AI 使用量已达上限，请明天再试。',daily_limit:'您今天的 AI 次数已用完，请明天再试。',name_saved:'姓名已保存',
+ab_tag:'读懂市场，从容决策。',ab_mission_t:'我们的使命',ab_mission:'让专业级的市场分析对每个人都简单易懂。BIGBANG 将实时行情、图表、人工智能和财经日历汇集于一个应用。',
+ab_what:'功能一览',ab_feats:[['📈','实时行情','黄金、白银、外汇、原油和加密货币的实时价格'],['🕯️','专业图表','M15–D1 K线，EMA 20/50/200、RSI 和 ATR'],['🎯','斐波那契信号','先判断趋势，再用斐波那契：入场、止损和 3 个止盈位'],['🤖','AI 分析师','解读当前图表，掌握行情，回答各类问题'],['🗓️','财经日历','本周重要事件及其影响'],['🧮','风险工具','手数计算器与交易日志']],
+ab_how:'信号如何产生',ab_steps:[['趋势','根据 EMA 20/50/200 和价格结构判断市场方向。'],['推动浪','识别最近一次强劲走势（推动浪）。'],['斐波那契','在推动浪上绘制斐波那契，标出 50–61.8% 黄金区间。'],['信号','计算入场价、78.6% 之外的止损、TP1/TP2/TP3 以及盈亏比。']],
+ab_tech:'技术',ab_tech_rows:[['行情数据','Twelve Data · Binance'],['人工智能','Claude (Anthropic)'],['账户与安全','Supabase Auth'],['图表','BIGBANG Canvas'],['平台','Android · Web']],
+ab_priv_t:'隐私',ab_priv:['您的账户受密码保护，密码以加密形式存储。','交易日志和设置仅保存在您的设备上。','BIGBANG 不接触您的资金，也不会代您下单。','您的数据绝不会出售给第三方。'],
+ab_disc_t:'重要提示',ab_rights:'版权所有。',ceo_t:'创始人兼首席执行官',ceo_bio:'BIGBANG — Market Intelligence 的创始人，领导产品的愿景与发展。同时也是 International Financial Institution Group（IFIG）的创始人兼首席执行官。',
+markets:'行情',charts:'图表',calendar:'日历',profile:'我的',g_night:'夜深了',g_morning:'早上好',g_day:'下午好',g_evening:'晚上好',
+no_news:'新闻尚未加载',no_cal:'日历尚未加载，请点击加载按钮。',load_news:'加载实时新闻',updated:'已更新',loading_news:'正在加载新闻…',
+calculator:'计算器',calc_sub:'手数与风险',journal:'日志',journal_sub:'交易记录',signals:'信号',active:'个有效',sentiment:'市场情绪',n_up:'个上涨',n_down:'个下跌',top_gain:'涨幅最大',top_loss:'跌幅最大',your_markets:'我的市场',refresh_prices:'刷新价格',
+sync_note:'LIVE：实时价格。FUT：Binance 期货价格，可能与现货略有差异。',ask_chart:'让 AI 分析此图表',
+ai_hello:'您好！我是 BIGBANG AI 分析师。我会分析当前图表、判断趋势，并给出基于斐波那契的信号。请点击下方按钮或直接输入问题。',
+q_analiz:'分析一下',q_signal:'给出信号',q_news:'新闻影响',q_risk:'风险计划',ask_ph:'例如：XAU/USD 会怎么走？',send:'发送',not_advice:'AI 分析不构成投资建议。',
+cal_sub:'财经日历',cal_upd:'财经日历 · 已更新',cal_load:'加载本周实时日历',local_times:'时间均为您的本地时间。',loading:'加载中…',pro_sub:'BIGBANG Pro',
+name:'姓名',name_ph:'您的姓名',deposit:'入金（USD）',risk:'风险（%）',main_sym:'主要品种',stats:'统计',trader:'交易者',
+settings:'设置',language:'语言',theme:'主题',th_auto:'自动',th_light:'浅色',th_dark:'深色',more:'更多',about:'关于',faq:'常见问题与帮助',version:'版本',features:'功能',
+about_disc:'免责声明：BIGBANG 是分析工具，不构成投资建议。所有交易决定由您自行作出，风险由您自行承担。',
+faq_sub:'常见问题',faq_items:[['信号是如何计算的？','首先根据 EMA 20/50/200 和价格结构判断趋势，然后在最近的推动浪上绘制斐波那契：入场位于 50–61.8%（黄金区间），止损在 78.6% 之外，止盈位于 0%、127.2% 和 161.8%。'],['价格是实时的吗？','是的。加密货币每隔几秒更新，黄金和外汇约每分钟更新，白银和原油使用 Binance 期货价格。LIVE 标记表示实时价格。指数目前没有实时价格。'],['AI 是如何工作的？','AI 会读取当前图表的 K 线、指标和斐波那契位并撰写分析。“新闻影响”按钮会在网络上搜索最新消息。'],['手数如何计算？','手数 = 风险金额 ÷（止损距离 × 合约规模）。您的经纪商的合约规模可能不同。'],['我的数据保存在哪里？','交易日志和设置仅保存在此设备上。账户姓名和邮箱保存在安全的服务器上。'],['这是投资建议吗？','不是。BIGBANG 是分析工具，所有交易决定由您自行作出。']],
+help_t:'需要帮助？',help_s:'向 BIGBANG AI 提问，立即获得回答。',help_btn:'询问 AI',calc_long:'根据风险计算手数',symbol:'品种',fill_signal:'使用当前信号价格',
+journal_long:'记录每一笔交易，成绩一目了然',new_trade:'新交易',side:'方向',note:'备注',note_ph:'例如：在 61.8% 入场',save:'保存',trades:'交易',sig_sub:'趋势 + 斐波那契，全部市场',notifications:'通知',close:'关闭',
+trend:'趋势',strength:'强度',dir_up:'↑ 向上',dir_down:'↓ 向下',kuchli:'强',"o'rtacha":'中等',zaif:'弱',wait:'观望',broken:'结构已破坏',broken_s:'价格已越过 78.6%，请等待新的推动浪',strong_sell:'强烈卖出',neutral:'中性',strong_buy:'强烈买入',
+impulse:'推动浪',method:'方法：EMA 趋势 + 斐波那契，止损在 78.6% 之外，止盈 0% / 127.2% / 161.8%。',ladder:'斐波那契阶梯',price:'价格',prog:'预测',prev:'前值',lv1:'低',lv2:'中',lv3:'高',
+enter_hint:'请输入入场价和止损价，或点击“使用当前信号价格”。',rec_lot:'建议手数',risk_sum:'风险金额',sl_dist:'止损距离',pot:'潜在盈利',lot_note:'单位。您的经纪商的合约规模可能不同。',
+n_trades:'交易数',winrate:'胜率',total:'总盈亏',no_trades:'暂无交易',no_trades_s:'使用上方表单添加第一笔交易',saved:'交易已保存',deleted:'交易已删除',filled:'已填入信号价格',
+no_ai:'AI 未连接',failed:'加载失败',rate:'已达上限，请稍后再试。',denied:'未授予 AI 权限。',err:'出错了',strong_sig:'强信号',no_notes:'暂无新通知。',lang_set:'语言已更改',theme_set:'主题已更改',
+q_analiz_p:'请全面分析 {s} {tf} 图表。',q_signal_p:'请判断 {s} {tf} 的趋势，并给出基于斐波那契的信号。',q_news_p:'当前有哪些最新新闻和基本面因素在影响 {s}？它们与技术信号一致吗？',q_sr_p:'请列出 {s} {tf} 的关键支撑位和阻力位。',q_risk_p:'请为当前 {s} 信号制定风险管理计划：手数、止损、分批止盈。',
+no_live:'暂无实时价格',wait_live:'正在加载实时价格…',no_live_s:'该市场没有免费的实时数据源，应用不会显示模拟价格。',live_on:'实时市场',live_off:'暂无实时数据',
+offline_note:'此分析由应用自行计算，AI 目前不可用。',lang_name:'使用简体中文',disc_line:'以上内容不构成投资建议。'
+};
+const NAME_ZH={'XAU/USD':'黄金','XAG/USD':'白银','EUR/USD':'欧元','GBP/USD':'英镑','USD/JPY':'日元','BTC/USD':'比特币','ETH/USD':'以太坊','US30':'道琼斯','NAS100':'纳斯达克 100','SPX500':'标普 500','WTI':'原油'};
+const LANGS=['uz','en','ru','zh'];
+const nameOf=s=>lang==='zh'?NAME_ZH[s]:EN[s];
 let lang=store.get('lang','uz');if(!LANGS.includes(lang))lang='uz';
-const t=(k,vars)=>{const e=DICT[k];let v=e?e[LANGS.indexOf(lang)]??e[0]:k;if(vars&&typeof v==='string')for(const x in vars)v=v.split('{'+x+'}').join(vars[x]);return v};
+const t=(k,vars)=>{const e=DICT[k];let v=(lang==='zh'?ZH[k]:null)??(e?e[LANGS.indexOf(lang)]??e[1]:k);if(vars&&typeof v==='string')for(const x in vars)v=v.split('{'+x+'}').join(vars[x]);return v};
 function applyLang(){
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang==='zh'?'zh-CN':lang;
  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
  document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=t(el.dataset.tp)});
- document.querySelectorAll('#langList .li').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+ document.querySelectorAll('#langList .li,#auLang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
  $('abGrid').innerHTML=t('ab_feats').map(([i,b,p],k)=>`<div class="ab-f"><span class="ic" style="background:${['#e8efff','#fff1e7','#fdf3d7','#f3e8ff','#e7f8f1','#fdecec'][k%6]}">${i}</span><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('');
  $('abSteps').innerHTML=t('ab_steps').map(([b,p],k)=>`<div class="ab-st"><span class="nb">${k+1}</span><div><b>${esc(b)}</b><p>${esc(p)}</p></div></div>`).join('');
  $('abTech').innerHTML=t('ab_tech_rows').map(([k,v])=>`<div class="ab-tr"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
@@ -829,14 +939,14 @@ function analyze(sym,tf){
   const z1=H-rng_*.5,z2=H-rng_*.618;
   const entry=px<=z1&&px>=z2?px:(px>z1?(z1+z2)/2:px);
   const sl=Math.min(H-rng_*.786,entry-A)-A*.3;
-  sig={side:'BUY',type:px>z1?'Buy Limit':'Buy (bozor narxi)',entry,sl,tp:[H,ext[0].p,ext[1].p]};
+  sig={side:'BUY',type:px>z1?'Buy Limit':`Buy (${t('at_mkt')})`,entry,sl,tp:[H,ext[0].p,ext[1].p]};
  }else{
   levels=FIB.map(f=>({f,p:L+rng_*f}));
   ext=[1.272,1.618].map(f=>({f,p:H-rng_*f}));
   const z1=L+rng_*.5,z2=L+rng_*.618;
   const entry=px>=z1&&px<=z2?px:(px<z1?(z1+z2)/2:px);
   const sl=Math.max(L+rng_*.786,entry+A)+A*.3;
-  sig={side:'SELL',type:px<z1?'Sell Limit':'Sell (bozor narxi)',entry,sl,tp:[L,ext[0].p,ext[1].p]};
+  sig={side:'SELL',type:px<z1?'Sell Limit':`Sell (${t('at_mkt')})`,entry,sl,tp:[L,ext[0].p,ext[1].p]};
  }
  // Agar narx 78.6% dan o'tib ketgan bo'lsa, struktura buzilgan
  const broken=dir==='up'?px<H-rng_*.786:px>L+rng_*.786;
@@ -872,28 +982,28 @@ function paint(){
  if(has)[s.entry,s.sl,s.tp[0]].forEach(p=>{hi=Math.max(hi,p);lo=Math.min(lo,p)});
  const sp=hi-lo||1;hi+=sp*.05;lo-=sp*.05;
  const y=p=>pad+(hi-p)/(hi-lo)*(ph-2*pad),bw=pw/(vis.length+FUT),x=i=>i*bw+bw/2;
- g.clearRect(0,0,W,H);g.font='500 11px "JetBrains Mono",monospace';g.textBaseline='middle';
+ g.clearRect(0,0,W,H);g.font='500 11px "JetBrains Mono Variable",monospace';g.textBaseline='middle';
  for(let k=0;k<=5;k++){const p=lo+(hi-lo)*k/5,yy=Math.round(y(p))+.5;g.strokeStyle=isDark()?'#1e2431':'#f0f1f4';g.beginPath();g.moveTo(0,yy);g.lineTo(pw,yy);g.stroke();g.fillStyle=C.dim;g.fillText(f(p),pw+8,yy)}
  const every=Math.max(1,Math.ceil(120/bw));
  vis.forEach((b,i)=>{if((start+i)%every)return;const d=new Date(b.time*1000),t=a.tf==='D1'?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):d.toLocaleString('en-GB',{day:'2-digit',hour:'2-digit',minute:'2-digit'});g.fillStyle=C.dim;g.fillText(t,Math.max(4,Math.min(x(i)-30,pw-90)),ph+13)});
  const g5=a.levels.find(l=>l.f===.5).p,g6=a.levels.find(l=>l.f===.618).p,gy=Math.min(y(g5),y(g6)),gh=Math.abs(y(g5)-y(g6));
  g.fillStyle='rgba(245,158,11,.12)';g.fillRect(0,gy,pw,gh);
- g.fillStyle=isDark()?'#fbbf24':'#b45309';g.font='700 10px "Plus Jakarta Sans",sans-serif';g.fillText('GOLDEN POCKET',60,gy+gh/2);g.font='500 11px "JetBrains Mono",monospace';
+ g.fillStyle=isDark()?'#fbbf24':'#b45309';g.font='700 10px "Plus Jakarta Sans Variable","PingFang SC","Noto Sans SC",sans-serif';g.fillText('GOLDEN POCKET',60,gy+gh/2);g.font='500 11px "JetBrains Mono Variable",monospace';
  a.levels.forEach(l=>{const yy=Math.round(y(l.p))+.5;g.strokeStyle=l.f===.5||l.f===.618?'rgba(245,158,11,.7)':'rgba(245,158,11,.35)';g.setLineDash([5,5]);g.beginPath();g.moveTo(0,yy);g.lineTo(pw,yy);g.stroke();g.setLineDash([]);const lt=(l.f*100).toFixed(1)+'%';g.fillStyle=isDark()?'rgba(20,24,33,.9)':'rgba(255,255,255,.88)';g.fillRect(4,yy-16,g.measureText(lt).width+8,15);g.fillStyle=isDark()?'#fbbf24':'#b45309';g.fillText(lt,8,yy-8)});
  const x0=x(vis.length-1)+bw,x1=pw-4;
  if(has&&vw.off===0){const ye=y(s.entry),yt=y(s.tp[0]),ys=y(s.sl);
   g.fillStyle='rgba(16,185,129,.14)';g.fillRect(x0,Math.min(ye,yt),x1-x0,Math.abs(yt-ye));
   g.fillStyle='rgba(239,68,68,.12)';g.fillRect(x0,Math.min(ye,ys),x1-x0,Math.abs(ys-ye));
   g.strokeStyle=C.blue;g.lineWidth=1.5;g.beginPath();g.moveTo(x0,ye);g.lineTo(x1,ye);g.stroke();g.lineWidth=1;
-  g.font='700 11px "Plus Jakarta Sans",sans-serif';g.fillStyle=isDark()?'#34d399':'#047857';g.fillText('TP1 · R:R '+a.rr[0].toFixed(1),x0+6,Math.min(ye,yt)+(s.side==='BUY'?11:Math.abs(yt-ye)-11));
-  g.fillStyle=isDark()?'#f87171':'#b91c1c';g.fillText('SL',x0+6,Math.min(ye,ys)+(s.side==='BUY'?Math.abs(ys-ye)-11:11));g.font='500 11px "JetBrains Mono",monospace'}
+  g.font='700 11px "Plus Jakarta Sans Variable","PingFang SC","Noto Sans SC",sans-serif';g.fillStyle=isDark()?'#34d399':'#047857';g.fillText('TP1 · R:R '+a.rr[0].toFixed(1),x0+6,Math.min(ye,yt)+(s.side==='BUY'?11:Math.abs(yt-ye)-11));
+  g.fillStyle=isDark()?'#f87171':'#b91c1c';g.fillText('SL',x0+6,Math.min(ye,ys)+(s.side==='BUY'?Math.abs(ys-ye)-11:11));g.font='500 11px "JetBrains Mono Variable",monospace'}
  vis.forEach((b,i)=>{const up=b.close>=b.open;g.strokeStyle=g.fillStyle=up?C.up:C.dn;const cx=Math.round(x(i))+.5;g.beginPath();g.moveTo(cx,y(b.high));g.lineTo(cx,y(b.low));g.stroke();const w=Math.max(1,bw*.64),t=y(Math.max(b.open,b.close)),h=Math.max(1,Math.abs(y(b.open)-y(b.close)));if(g.roundRect&&w>4){g.beginPath();g.roundRect(cx-w/2,t,w,h,2);g.fill()}else g.fillRect(cx-w/2,t,w,h)});
  [[a.e20s,'rgba(37,99,235,.85)',1.3],[a.e50s,'rgba(249,115,22,.85)',1.5],[a.e200s,'rgba(124,58,237,.75)',2]].forEach(([sr,c,lw])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();vis.forEach((b,i)=>{const v=sr[start+i];i?g.lineTo(x(i),y(v)):g.moveTo(x(i),y(v))});g.stroke()});g.lineWidth=1;
  const tag=(p,c)=>{const yy=y(p);if(yy<0||yy>ph)return;g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(pw+3,yy-10,AX-6,20,7):g.rect(pw+3,yy-10,AX-6,20);g.fill();g.fillStyle='#fff';g.fillText(f(p),pw+9,yy)};
  if(has){tag(s.sl,C.dn);tag(s.entry,C.blue);s.tp.forEach(t=>tag(t,C.up))}
  const lb=B[end-1],yl=y(lb.close),lc=lb.close>=lb.open?C.up:C.dn;
  g.strokeStyle=lc;g.setLineDash([2,3]);g.beginPath();g.moveTo(0,Math.round(yl)+.5);g.lineTo(pw,Math.round(yl)+.5);g.stroke();g.setLineDash([]);
- g.font='600 11px "JetBrains Mono",monospace';tag(lb.close,isDark()?'#3b82f6':'#0b0d12');
+ g.font='600 11px "JetBrains Mono Variable",monospace';tag(lb.close,isDark()?'#3b82f6':'#0b0d12');
  g.beginPath();g.arc(x(vis.length-1),yl,4,0,7);g.fillStyle=lc;g.fill();g.strokeStyle=isDark()?'#141821':'#fff';g.lineWidth=2;g.stroke();g.lineWidth=1;
  const hb=hover>=0&&hover<vis.length?vis[hover]:lb;
  if(hover>=0&&hover<vis.length){g.strokeStyle=isDark()?'rgba(255,255,255,.25)':'rgba(0,0,0,.22)';g.setLineDash([3,3]);g.beginPath();g.moveTo(x(hover)+.5,0);g.lineTo(x(hover)+.5,ph);g.stroke();
@@ -923,14 +1033,14 @@ function renderHome(){
  const h=new Date().getHours(),nm=($('pName').value||'').trim();
  $('greet').textContent=t(h<5?'g_night':h<12?'g_morning':h<18?'g_day':'g_evening')+(nm?', '+nm:'');
  $('mk').innerHTML=SYMS.map(o=>{
-  if(!real(o.s))return `<button type="button" class="mcard" data-s="${o.s}">${icon(o.s)}<span class="nm"><b>${EN[o.s]}</b><span>${o.s.replace('/','')}</span></span><span></span><span class="pr n">—</span><span class="pc note" style="margin-bottom:0">${t(NOSRC.has(o.s)?'no_live':'wait_live')}</span></button>`;
+  if(!real(o.s))return `<button type="button" class="mcard" data-s="${o.s}">${icon(o.s)}<span class="nm"><b>${nameOf(o.s)}</b><span>${o.s.replace('/','')}</span></span><span></span><span class="pr n">—</span><span class="pc note" style="margin-bottom:0">${t(NOSRC.has(o.s)?'no_live':'wait_live')}</span></button>`;
   const ch=dayChg(o.s),bars=gen(o.s,'H1').slice(-24),hi=Math.max(...bars.map(b=>b.high)),lo=Math.min(...bars.map(b=>b.low));
-  return `<button type="button" class="mcard" data-s="${o.s}">${icon(o.s)}<span class="nm"><b>${EN[o.s]}</b><span>${o.s.replace('/','')}${isLive(o.s+'H1')?`<span class="mlive">● LIVE${keySrc[o.s+'H1']==='fut'?' · FUT':''}</span>`:''}</span></span><span class="ex"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="pr n" data-px="${o.s}">${fmt(last(o.s),o.s)}</span><span class="pc">${chgPill(ch)}</span>${spark(o.s)}<span class="range n"><span>${fmt(lo,o.s)}</span><span class="tr"><i style="left:${Math.max(0,Math.min(100,(last(o.s)-lo)/(hi-lo||1)*100)).toFixed(1)}%"></i></span><span>${fmt(hi,o.s)}</span></span></button>`}).join('');
+  return `<button type="button" class="mcard" data-s="${o.s}">${icon(o.s)}<span class="nm"><b>${nameOf(o.s)}</b><span>${o.s.replace('/','')}${isLive(o.s+'H1')?`<span class="mlive">● LIVE${keySrc[o.s+'H1']==='fut'?' · FUT':''}</span>`:''}</span></span><span class="ex"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="pr n" data-px="${o.s}">${fmt(last(o.s),o.s)}</span><span class="pc">${chgPill(ch)}</span>${spark(o.s)}<span class="range n"><span>${fmt(lo,o.s)}</span><span class="tr"><i style="left:${Math.max(0,Math.min(100,(last(o.s)-lo)/(hi-lo||1)*100)).toFixed(1)}%"></i></span><span>${fmt(hi,o.s)}</span></span></button>`}).join('');
  const RS=realSyms(),AN=RS.map(o=>analyze(o.s,'H1')),n=AN.filter(a=>a.sig.side!=='WAIT').length;$('sigCount').textContent=n+' '+t('active');
  const bu=AN.filter(a=>a.dir==='up').length,be=AN.length-bu,pb=Math.round(bu/AN.length*100);
  if(!RS.length){$('sent').innerHTML=`<p class="note" style="margin:0">${t('wait_live')}</p>`;updateBadge();return}
  const mv=RS.map(o=>({s:o.s,c:dayChg(o.s)})).sort((p,q)=>q.c-p.c),top=[mv[0],mv.at(-1)];
- $('sent').innerHTML=`<div><h3>${t('sentiment')}</h3><div class="big2 ${pb>=50?'up':'dn'}">${pb>=50?'Bullish':'Bearish'} ${pb>=50?pb:100-pb}%</div><div class="split"><i style="width:${pb}%;background:var(--up)"></i><i style="width:${100-pb}%;background:var(--dn)"></i></div><div class="sleg"><span>${bu} ${t('n_up')}</span><span>${be} ${t('n_down')}</span></div></div><div class="movers">${top.map((m,i)=>`<div class="mv"><span><span class="note" style="margin:0;display:block;font-size:11.5px">${t(i?'top_loss':'top_gain')}</span><b>${EN[m.s]}</b></span>${chgPill(m.c)}</div>`).join('')}</div>`;
+ $('sent').innerHTML=`<div><h3>${t('sentiment')}</h3><div class="big2 ${pb>=50?'up':'dn'}">${t(pb>=50?'bull':'bear')} ${pb>=50?pb:100-pb}%</div><div class="split"><i style="width:${pb}%;background:var(--up)"></i><i style="width:${100-pb}%;background:var(--dn)"></i></div><div class="sleg"><span>${bu} ${t('n_up')}</span><span>${be} ${t('n_down')}</span></div></div><div class="movers">${top.map((m,i)=>`<div class="mv"><span><span class="note" style="margin:0;display:block;font-size:11.5px">${t(i?'top_loss':'top_gain')}</span><b>${nameOf(m.s)}</b></span>${chgPill(m.c)}</div>`).join('')}</div>`;
  updateBadge();
 }
 $('mk').addEventListener('click',e=>{const c=e.target.closest('.mcard');if(c){pick(c.dataset.s);go('charts')}});
@@ -938,7 +1048,7 @@ $('mk').addEventListener('click',e=>{const c=e.target.closest('.mcard');if(c){pi
 // News carousel
 function art(seed,hue){const r=rng(seed);let lines='';const cols=['#22d3ee','#f59e0b','#34d399','#60a5fa'];
  for(let k=0;k<4;k++){let p=120+r()*60,d=`M0 ${p}`;for(let i=1;i<=24;i++){p+=(r()-.5)*28;p=Math.max(30,Math.min(210,p));d+=` L${i*25} ${p.toFixed(0)}`}lines+=`<path d="${d}" fill="none" stroke="${cols[k]}" stroke-width="${k?1.5:3}" opacity="${k?.55:.9}"/>`}
- let nums='';for(let i=0;i<14;i++)nums+=`<text x="${(r()*560).toFixed(0)}" y="${(20+r()*180).toFixed(0)}" fill="#34d399" opacity="${(.15+r()*.4).toFixed(2)}" font-size="${(10+r()*10).toFixed(0)}" font-family="JetBrains Mono">${(20+r()*10).toFixed(3)}</text>`;
+ let nums='';for(let i=0;i<14;i++)nums+=`<text x="${(r()*560).toFixed(0)}" y="${(20+r()*180).toFixed(0)}" fill="#34d399" opacity="${(.15+r()*.4).toFixed(2)}" font-size="${(10+r()*10).toFixed(0)}" font-family="JetBrains Mono Variable">${(20+r()*10).toFixed(3)}</text>`;
  let grid='';for(let i=0;i<12;i++)grid+=`<path d="M${i*55} 0 L${i*55-80} 260" stroke="#1e3a5f" stroke-width="1"/>`;
  return `<svg class="art" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="ng${hue}" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="hsl(${hue} 70% 30%)"/><stop offset="1" stop-color="#050b16"/></radialGradient></defs><rect width="600" height="260" fill="url(#ng${hue})"/>${grid}${nums}${lines}</svg>`}
 let news=store.get('news',null);
@@ -958,7 +1068,7 @@ async function loadNews(){
  if(!sample){$('newsNote').textContent=t('no_ai');return}
  $('newsNote').textContent=t('loading_news');$('car').classList.add('loading');
  try{
-  const r=await sample.json(`Find the 5 most important forex, gold, oil, crypto and stock index market news stories from the last 24 hours (today is ${new Date().toDateString()}). Return JSON {"items":[{"t":"headline translated to ${["Uzbek (Latin script)","English","Russian"][LANGS.indexOf(lang)]}, max 90 chars","src":"publisher name","ago":"e.g. 18 min ago","imp":"HIGH or MEDIUM","url":"https link to the article"}]}.`,{webSearch:true,modelTier:'default'});
+  const r=await sample.json(`Find the 5 most important forex, gold, oil, crypto and stock index market news stories from the last 24 hours (today is ${new Date().toDateString()}). Return JSON {"items":[{"t":"headline translated to ${["Uzbek (Latin script)","English","Russian","Simplified Chinese"][LANGS.indexOf(lang)]}, max 90 chars","src":"publisher name","ago":"e.g. 18 min ago","imp":"HIGH or MEDIUM","url":"https link to the article"}]}.`,{webSearch:true,modelTier:'default'});
   if(!Array.isArray(r?.items)||!r.items.length)throw new Error('format');
   news={items:r.items.map(n=>({t:String(n.t||''),src:String(n.src||''),ago:String(n.ago||''),imp:String(n.imp||''),url:String(n.url||'')})),at:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),ts:Date.now()};
   store.set('news',news);$('car').classList.remove('loading');renderNews();
@@ -973,7 +1083,7 @@ function autoNews(){if(Date.now()-Math.max(newsTry,news?.ts||0)<NEWS_EVERY)retur
 function draw(){
  const ok=real(st.sym,st.tf);cur=ok?analyze(st.sym,st.tf):null;
  $('chips').innerHTML=SYMS.map(x=>`<button type="button" class="chip ${x.s===st.sym?'on':''}" data-s="${x.s}">${x.s}</button>`).join('');
- $('cName').textContent=`${EN[st.sym]} · ${st.sym} · ${st.tf}`;$('aiSym').textContent=`${st.sym} ${st.tf} chart ochiq`;
+ $('cName').textContent=`${nameOf(st.sym)} · ${st.sym} · ${st.tf}`;$('aiSym').textContent=`${st.sym} ${st.tf} · ${t('ch_open')}`;
  $('tfs').innerHTML=Object.keys(TFS).map(t=>`<button type="button" class="${t===st.tf?'on':''}" data-tf="${t}">${t}</button>`).join('');
  const hasDay=real(st.sym),ch=hasDay?dayChg(st.sym):0;$('cChg').hidden=!hasDay;
  $('cChg').className='pill '+(ch>=0?'up':'dn');$('cChg').textContent=(ch>=0?'↑ ':'↓ ')+Math.abs(ch).toFixed(2)+'%';
@@ -1129,15 +1239,15 @@ function initAI(){
 function localAnalysis(){
  if(!cur)return t(NOSRC.has(st.sym)?'no_live_s':'wait_live');
  const a=cur,f=v=>fmt(v,a.sym),s=a.sig,L=LANGS.indexOf(lang);
- const rs=a.R>70?['haddan tashqari sotib olingan','overbought','перекуплен'][L]:a.R<30?['haddan tashqari sotilgan','oversold','перепродан'][L]:['neytral','neutral','нейтрально'][L];
+ const rs=a.R>70?['haddan tashqari sotib olingan','overbought','перекуплен','超买'][L]:a.R<30?['haddan tashqari sotilgan','oversold','перепродан','超卖'][L]:['neytral','neutral','нейтрально','中性'][L];
  const z=[a.levels[3].p,a.levels[4].p].sort((x,y)=>x-y);
- const head=[`${a.sym} ${a.tf} — texnik tahlil`,`${a.sym} ${a.tf} — technical analysis`,`${a.sym} ${a.tf} — технический анализ`][L];
+ const head=[`${a.sym} ${a.tf} — texnik tahlil`,`${a.sym} ${a.tf} — technical analysis`,`${a.sym} ${a.tf} — технический анализ`,`${a.sym} ${a.tf} — 技术分析`][L];
  const lines=[head,'',
   `${t('trend')}: ${t(a.dir==='up'?'dir_up':'dir_down')} (${t(a.strength)}). ${t('price')} ${f(a.px)} · EMA20 ${f(a.e20)} · EMA50 ${f(a.e50)} · EMA200 ${f(a.e200)}`,
   `RSI 14: ${a.R.toFixed(1)} — ${rs}`,
   `${t('impulse')}: ${f(a.L)} → ${f(a.H)} · Golden pocket ${f(z[0])} – ${f(z[1])}`,''];
  if(s.side==='WAIT')lines.push(`${t('wait')}: ${t('broken_s')}`);
- else lines.push(`Signal: ${s.side} (${s.type})`,`Entry ${f(s.entry)} · SL ${f(s.sl)}`,`TP1 ${f(s.tp[0])} · TP2 ${f(s.tp[1])} · TP3 ${f(s.tp[2])}`,`R:R ${a.rr.map(x=>x.toFixed(1)).join(' / ')}`,[`Bekor bo'lishi: narx ${f(s.sl)} dan o'tsa.`,`Invalidated if price breaks ${f(s.sl)}.`,`Отмена, если цена пробьёт ${f(s.sl)}.`][L]);
+ else lines.push(`Signal: ${s.side} (${s.type})`,`Entry ${f(s.entry)} · SL ${f(s.sl)}`,`TP1 ${f(s.tp[0])} · TP2 ${f(s.tp[1])} · TP3 ${f(s.tp[2])}`,`R:R ${a.rr.map(x=>x.toFixed(1)).join(' / ')}`,[`Bekor bo'lishi: narx ${f(s.sl)} dan o'tsa.`,`Invalidated if price breaks ${f(s.sl)}.`,`Отмена, если цена пробьёт ${f(s.sl)}.`,`若价格突破 ${f(s.sl)}，信号失效。`][L]);
  lines.push('',t('offline_note'),t('disc_line'));
  return lines.join('\n');
 }
@@ -1178,7 +1288,7 @@ async function ask(text,opts={}){
   else{const prompt=`${SYS0.replace('{LANG}',t('lang_name')).replace('{DISC}',t('disc_line'))}\n\nGRAFIK MA'LUMOTI (ilova tomonidan hisoblangan):\n${context()}\n\nOldingi suhbat:\n${hist.slice(-6).map(h=>(h.r==='u'?'Foydalanuvchi':'AI')+': '+h.t).join('\n')}\n\nFoydalanuvchi: ${text}`;
    r=await sample(prompt,{modelTier:'default',cache:false,webSearch:!!opts.web,onText})}
   out.classList.remove('busy');out.textContent=r.text||'—';
-  if(r.sources?.length){const p=document.createElement('div');p.className='note';p.append('Manbalar: ');r.sources.slice(0,5).forEach((s,i)=>{if(!/^https?:/.test(s.url))return;const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.title||s.url;p.append(i?' · ':'',a)});out.appendChild(p)}
+  if(r.sources?.length){const p=document.createElement('div');p.className='note';p.append(t('sources')+': ');r.sources.slice(0,5).forEach((s,i)=>{if(!/^https?:/.test(s.url))return;const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.title||s.url;p.append(i?' · ':'',a)});out.appendChild(p)}
   hist.push({r:'u',t:text},{r:'a',t:(r.text||'').slice(0,1500)});
  }catch(e){
   out.classList.remove('busy');const c=e?.code||e?.message;
@@ -1204,7 +1314,7 @@ $('calLoad').addEventListener('click',async()=>{
  if(!sample){$('calNote').textContent=t('no_ai');return}
  $('calNote').textContent=t('loading');
  try{
-  const r=await sample.json(`Find this week's major economic calendar events (USD, EUR, GBP, JPY, CNY; medium and high impact) as of ${new Date().toDateString()}. Times in time zone ${Intl.DateTimeFormat().resolvedOptions().timeZone}. Return JSON {"rows":[["Mon 19 Dec 17:30","USD","Event name in ${["Uzbek","English","Russian"][LANGS.indexOf(lang)]}",impact 1-3,"forecast","previous"]]} sorted by time, max 20 rows.`,{webSearch:true,modelTier:'default'});
+  const r=await sample.json(`Find this week's major economic calendar events (USD, EUR, GBP, JPY, CNY; medium and high impact) as of ${new Date().toDateString()}. Times in time zone ${Intl.DateTimeFormat().resolvedOptions().timeZone}. Return JSON {"rows":[["Mon 19 Dec 17:30","USD","Event name in ${["Uzbek","English","Russian","Simplified Chinese"][LANGS.indexOf(lang)]}",impact 1-3,"forecast","previous"]]} sorted by time, max 20 rows.`,{webSearch:true,modelTier:'default'});
   if(!Array.isArray(r?.rows))throw new Error('format');
   renderCal(r.rows);const at=new Date().toLocaleString('en-GB');store.set('cal',{rows:r.rows,at});calAt=at;calNote();
  }catch(e){$('calNote').textContent=aiErr(e)}
@@ -1213,7 +1323,7 @@ $('calLoad').addEventListener('click',async()=>{
 // ---------- Signals ----------
 let sgTf='H1';
 function sigCard(a){const f=v=>fmt(v,a.sym),s=a.sig,cls=s.side==='BUY'?'buy':s.side==='SELL'?'sell':'wait';
- return `<button type="button" class="card sg" data-s="${a.sym}">${icon(a.sym)}<span><b style="font-size:17px">${EN[a.sym]}</b><br><span class="note" style="margin:0">${a.sym} · ${a.tf} · ${t('trend').toLowerCase()} ${a.dir==='up'?'↑':'↓'} ${t(a.strength)}</span></span><span class="tag ${cls}" style="font-size:14px;padding:8px 12px">${s.side==='WAIT'?t('wait'):s.side}</span>${s.side==='WAIT'?'':`<span class="lv n"><span style="display:block;background:#f6f7f9;border-radius:14px;padding:8px 12px"><b>Entry</b>${f(s.entry)}</span><span style="display:block;background:#f6f7f9;border-radius:14px;padding:8px 12px"><b>SL</b><span class="dn">${f(s.sl)}</span></span><span style="display:block;background:#f6f7f9;border-radius:14px;padding:8px 12px"><b>TP1 · R:R ${a.rr[0].toFixed(1)}</b><span class="up">${f(s.tp[0])}</span></span></span>`}</button>`}
+ return `<button type="button" class="card sg" data-s="${a.sym}">${icon(a.sym)}<span><b style="font-size:17px">${nameOf(a.sym)}</b><br><span class="note" style="margin:0">${a.sym} · ${a.tf} · ${t('trend').toLowerCase()} ${a.dir==='up'?'↑':'↓'} ${t(a.strength)}</span></span><span class="tag ${cls}" style="font-size:14px;padding:8px 12px">${s.side==='WAIT'?t('wait'):s.side}</span>${s.side==='WAIT'?'':`<span class="lv n"><span style="display:block;background:#f6f7f9;border-radius:14px;padding:8px 12px"><b>Entry</b>${f(s.entry)}</span><span style="display:block;background:#f6f7f9;border-radius:14px;padding:8px 12px"><b>SL</b><span class="dn">${f(s.sl)}</span></span><span style="display:block;background:#f6f7f9;border-radius:14px;padding:8px 12px"><b>TP1 · R:R ${a.rr[0].toFixed(1)}</b><span class="up">${f(s.tp[0])}</span></span></span>`}</button>`}
 function renderSignals(){
  $('sgTf').innerHTML=Object.keys(TFS).map(t=>`<button type="button" class="${t===sgTf?'on':''}" data-t="${t}">${t}</button>`).join('');
  const all=realSyms(sgTf).map(o=>analyze(o.s,sgTf)).sort((p,q)=>(q.sig.side!=='WAIT')-(p.sig.side!=='WAIT')||Math.abs(q.score)-Math.abs(p.score));
@@ -1276,9 +1386,9 @@ $('kSym').value=st.sym;
  rays.innerHTML=rh;parts.innerHTML=ph;
  $('logo').addEventListener('click',()=>{const l=$('logo');l.classList.add('replay');void l.offsetWidth;l.classList.remove('replay')});}
 // Sozlamalar
-$('langList').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;store.set('lang',lang);refreshLang();toast(t('lang_set'))});
+for(const id of['langList','auLang'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;store.set('lang',lang);refreshLang();toast(t('lang_set'))});
 $('themeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;themeOpt=b.dataset.themeOpt;store.set('theme',themeOpt);applyTheme();toast(t('theme_set'))});
-function refreshLang(){applyLang();calNote();renderNews();draw();renderCal(calRows);if(routeName==='home')renderHome();if(routeName==='journal')renderJournal();if(routeName==='prof')renderProf();if(routeName==='calc')calcOut();if(routeName==='signals')renderSignals();$('sbar').textContent=t(TITLES[routeName]||'')}
+function refreshLang(){applyLang();renderAcc();calNote();renderNews();draw();renderCal(calRows);if(routeName==='home')renderHome();if(routeName==='journal')renderJournal();if(routeName==='prof')renderProf();if(routeName==='calc')calcOut();if(routeName==='signals')renderSignals();$('sbar').textContent=t(TITLES[routeName]||'')}
 // ---------- Hisob (login) ----------
 let user=null,auMode='in';
 function renderAcc(){const nm=($('pName').value||'').trim();$('accName').textContent=nm||t('trader');$('accAv').textContent=(nm||'T')[0].toUpperCase();$('accEmail').textContent=user?.email||t('demo_mode');$('logout').hidden=!user;updateLiveBadge()}
