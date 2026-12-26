@@ -12,7 +12,8 @@ const AI_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const QUOTE_TTL = Number(Deno.env.get("QUOTE_TTL_SEC") ?? 300) * 1000;
 const BARS_TTL = Number(Deno.env.get("BARS_TTL_SEC") ?? 120) * 1000;
-const AI_DAILY = Number(Deno.env.get("AI_DAILY_LIMIT") ?? 40);
+const AI_DAILY = Number(Deno.env.get("AI_DAILY_LIMIT") ?? 20);   // bitta foydalanuvchi kuniga
+const AI_TOTAL = Number(Deno.env.get("AI_TOTAL_LIMIT") ?? 100);  // hamma birga kuniga (balans himoyasi)
 
 // Ilovadagi simvol -> Twelve Data simvoli
 const TD: Record<string, string> = {
@@ -116,13 +117,43 @@ async function userOf(req: Request) {
   const u = await r.json();
   return u?.id ? u : null;
 }
-const usage = new Map<string, { day: string; n: number }>();
-function allow(id: string) {
+// AI chegarasi bazada hisoblanadi (supabase/setup.sql), server qayta ishga tushsa ham saqlanadi.
+// Bazaga ulanib bo'lmasa, vaqtincha xotiradagi hisob ishlaydi.
+const usage = new Map<string, number>();
+let usageDay = "";
+function allowLocal(id: string): "ok" | "user" | "total" {
   const day = new Date().toISOString().slice(0, 10);
-  const u = usage.get(id);
-  if (!u || u.day !== day) { usage.set(id, { day, n: 1 }); return true; }
-  if (u.n >= AI_DAILY) return false;
-  u.n++; return true;
+  if (day !== usageDay) { usageDay = day; usage.clear(); }
+  if ([...usage.values()].reduce((a, b) => a + b, 0) >= AI_TOTAL) return "total";
+  const n = usage.get(id) ?? 0;
+  if (n >= AI_DAILY) return "user";
+  usage.set(id, n + 1);
+  return "ok";
+}
+function serviceKey(): string {
+  try {
+    const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+    const v = k.default ?? Object.values(k)[0];
+    if (typeof v === "string" && v) return v;
+  } catch (_) { /* eski turdagi kalitga o'tamiz */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+}
+async function allow(id: string): Promise<"ok" | "user" | "total"> {
+  try {
+    const key = serviceKey();
+    const headers: Record<string, string> = { apikey: key, "content-type": "application/json" };
+    if (key.startsWith("eyJ")) headers.authorization = `Bearer ${key}`;
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/ai_take`, {
+      method: "POST", headers, signal: AbortSignal.timeout(5000),
+      body: JSON.stringify({ p_user: id, p_user_max: AI_DAILY, p_total_max: AI_TOTAL }),
+    });
+    const v = await r.json();
+    if (r.ok && (v === "ok" || v === "user" || v === "total")) return v;
+    throw new Error(`ai_take ${r.status} ${v?.code ?? ""}`);
+  } catch (e) {
+    console.error("limit bazasi ishlamadi:", (e as Error).message);
+    return allowLocal(id);
+  }
 }
 
 const LANG: Record<string, string> = { uz: "o'zbek tilida (lotin yozuvi)", en: "in English", ru: "на русском языке" };
@@ -149,10 +180,12 @@ async function ai(req: Request) {
   if (!AI_KEY) return json({ error: "ai_not_configured" }, 503);
   const user = await userOf(req);
   if (!user) return json({ error: "login_required" }, 401);
-  if (!allow(user.id)) return json({ error: "daily_limit" }, 429);
-  const body = await req.json().catch(() => ({}));
+  if (Number(req.headers.get("content-length") ?? 0) > 200_000) return json({ error: "too_large" }, 413);
+  const body = (await req.json().catch(() => null)) ?? {};
   const question = String(body.question ?? "").slice(0, 4000);
   if (!question) return json({ error: "empty" }, 400);
+  const lim = await allow(user.id);
+  if (lim !== "ok") return json({ error: lim === "user" ? "daily_limit" : "total_limit" }, 429);
   const lang = ["uz", "en", "ru"].includes(body.lang) ? body.lang : "uz";
   const raw = body.mode === "json"; // ilovaning ichki so'rovlari (yangiliklar, kalendar): faqat JSON
   const chart = String(body.chart ?? "").slice(0, 12000);
@@ -189,7 +222,7 @@ async function ai(req: Request) {
           system: raw
             ? "You are a data helper for a market app. Use web search when needed. Reply with the requested JSON only, no other text."
             : systemPrompt(lang, live),
-          tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 3 }],
+          tools: [{ type: "web_search_20260318", name: "web_search", max_uses: raw ? 2 : 1 }],
           messages,
         } as never);
         s.on("text", (d: string) => ctrl.enqueue(enc.encode(d)));
@@ -223,6 +256,9 @@ Deno.serve(async (req) => {
     if (path === "/health") return json({ ok: true, ai: !!AI_KEY, market: !!TD_KEY });
     return json({ error: "not_found" }, 404);
   } catch (e) {
-    return json({ error: String((e as Error).message ?? e) }, 502);
+    const m = String((e as Error).message ?? e);
+    console.warn(path, m);
+    // Tashqi xizmatlarning ichki xabarlari foydalanuvchiga chiqmasin
+    return json({ error: ["credit_limit", "not_in_plan", "bad symbol", "no data"].includes(m) ? m : "upstream_error" }, 502);
   }
 });

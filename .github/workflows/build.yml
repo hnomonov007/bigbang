@@ -4,9 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 env:
   SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
   SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -28,7 +26,7 @@ jobs:
         id: chk
         run: |
           if [ -n "$SUPABASE_ACCESS_TOKEN" ] && [ -n "$SUPABASE_PROJECT_REF" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Supabase secrets hali qo'shilmagan, server o'tkazib yuborildi"; fi
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
         if: steps.chk.outputs.ok == '1'
         with:
           version: latest
@@ -39,6 +37,14 @@ jobs:
           [ -n "$ANTHROPIC_API_KEY" ] && args+=("ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY")
           [ -n "$TWELVE_DATA_KEY" ] && args+=("TWELVE_DATA_KEY=$TWELVE_DATA_KEY")
           if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$SUPABASE_PROJECT_REF" --yes "${args[@]}"; fi
+      - name: Database (AI limit table)
+        if: steps.chk.outputs.ok == '1'
+        run: |
+          jq -Rs '{query: .}' supabase/setup.sql > /tmp/q.json
+          curl -fsS -X POST "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            --data @/tmp/q.json > /dev/null
+          echo "Baza tayyor"
       - name: Deploy function
         if: steps.chk.outputs.ok == '1'
         run: supabase functions deploy api --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api --yes
@@ -47,10 +53,12 @@ jobs:
         run: |
           curl -fsS -X PATCH "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/config/auth" \
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
-            -d "{\"site_url\":\"$SITE_URL\",\"uri_allow_list\":\"${SITE_URL}**,https://localhost/**\",\"mailer_autoconfirm\":true}" > /dev/null
+            -d "{\"site_url\":\"$SITE_URL\",\"uri_allow_list\":\"${SITE_URL}**,https://localhost/**\",\"mailer_autoconfirm\":true,\"password_min_length\":8}" > /dev/null
           echo "Auth sozlandi"
   android:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Releases uchun
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -74,7 +82,7 @@ jobs:
         with:
           name: BIGBANG-apk
           path: BIGBANG.apk
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: BIGBANG v1.0.${{ github.run_number }}
@@ -82,6 +90,10 @@ jobs:
           files: BIGBANG.apk
   pages:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
