@@ -7,6 +7,8 @@ rmSync("www", { recursive: true, force: true });
 mkdirSync("www", { recursive: true });
 copyFileSync("src/index.html", "www/index.html");
 if (existsSync("assets/icon.png")) copyFileSync("assets/icon.png", "www/icon.png");
+for (const n of [180, 192, 512]) copyFileSync(`assets/icon-${n}.png`, `www/icon-${n}.png`);
+copyFileSync("src/manifest.webmanifest", "www/manifest.webmanifest");
 const ref = (process.env.SUPABASE_PROJECT_REF || "").trim();
 const cfg = {
   url: ref ? `https://${ref}.supabase.co` : "",
