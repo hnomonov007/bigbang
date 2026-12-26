@@ -6,7 +6,7 @@
 // Kalitlar Supabase "secrets" da: ANTHROPIC_API_KEY, TWELVE_DATA_KEY.
 import Anthropic from "npm:@anthropic-ai/sdk@1.23.0";
 
-const MODEL = "claude-opus-5-5";
+const MODEL = "claude-haiku-5-5"; // eng arzon model
 const TD_KEY = Deno.env.get("TWELVE_DATA_KEY") ?? "";
 const AI_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
@@ -183,8 +183,6 @@ async function ai(req: Request) {
           model: MODEL,
           max_tokens: 8000,
           output_config: { effort: "low" },
-          betas: ["server-side-fallback-2026-07-01"],
-          fallbacks: "default",
           system: raw
             ? "You are a data helper for a market app. Use web search when needed. Reply with the requested JSON only, no other text."
             : systemPrompt(lang, live),

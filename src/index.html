@@ -977,6 +977,9 @@ async function loadNews(){
  }catch(e){$('car').classList.remove('loading');$('newsNote').textContent=t('failed')+': '+(e?.message||e)}
 }
 $('newsLoad').addEventListener('click',loadNews);
+// Avtomatik yuklash: har bir qurilmada 6 soatda ko'pi bilan 1 marta (xato bo'lsa ham). AI xarajatini tejaydi.
+const NEWS_EVERY=6*3600e3;let newsTry=store.get('newsTry',0);
+function autoNews(){if(Date.now()-Math.max(newsTry,news?.ts||0)<NEWS_EVERY)return;newsTry=Date.now();store.set('newsTry',newsTry);loadNews()}
 
 // ---------- Charts ----------
 function draw(){
@@ -1091,7 +1094,7 @@ function initAI(){
   sample=async(prompt,o={})=>BB.ask({question:prompt,lang,mode:o.json?'json':undefined,chart:o.chart||'',history:o.history||[]},txt=>o.onText?.({text:txt}));
   sample.json=async(prompt)=>{const r=await sample(prompt+'\n\nReply with the JSON only, no other text.',{json:true});const m=r.text.match(/[\[{][\s\S]*[\]}]/);if(!m)throw new Error('format');return JSON.parse(m[0])};
   sample.bb=true;
-  if(!news||Date.now()-(news.ts||0)>1800000)loadNews();
+  autoNews();
  }else sample=null;
 }
 function localAnalysis(){
