@@ -1015,7 +1015,7 @@ function draw(){
   <p class="note">${t('impulse')} ${f(a.L)} → ${f(a.H)}. ${t('method')}</p></div>
   <div class="card"><p class="ct">${t('ladder')}</p><div class="ladder n">${rows.map(r=>`<div class="${r.c}"><span>${r.k}</span><span>${f(r.p)}</span></div>`).join('')}</div></div>`;
 }
-function ensureLive(){const k=st.sym+st.tf;if(!isLive(k))loadLive(st.sym,st.tf).then(ok=>{if(ok){draw();updateLiveBadge()}})}
+function ensureLive(){const k=st.sym+st.tf;if(!isLive(k))loadLive(st.sym,st.tf).then(ok=>{if(ok){draw();updateLiveBadge()}else if(srcsOf(st.sym).length)retryLater()})}
 function pick(s){st.sym=s;store.set('sym',s);draw();calcFill(false);ensureLive()}
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)pick(c.dataset.s)});
 $('tfs').addEventListener('click',e=>{const t=e.target.dataset.tf;if(t){st.tf=t;store.set('tf',t);draw();ensureLive()}});
@@ -1098,9 +1098,9 @@ let retryT=0;
 async function loadAllLive(){
  if(st.tf!=='H1'&&!isLive(st.sym+st.tf)&&await loadLive(st.sym,st.tf))shown(st.sym,st.tf);
  await loadTf('H1');
- clearTimeout(retryT);
- if(SYMS.some(o=>srcsOf(o.s).length&&!isLive(o.s+'H1')))retryT=setTimeout(()=>{if(!document.hidden)loadAllLive()},30000);
+ if(SYMS.some(o=>srcsOf(o.s).length&&!isLive(o.s+'H1'))||(srcsOf(st.sym).length&&!isLive(st.sym+st.tf)))retryLater();
 }
+function retryLater(){clearTimeout(retryT);retryT=setTimeout(()=>{if(!document.hidden)loadAllLive()},30000)}
 // Faol chartni yangilash: Binance 5 s, server 60 s.
 let lastSrv=0;
 function merge(k,fresh){const a=series[k];if(!a||!fresh?.length)return;for(const b of fresh){const i=a.findIndex(x=>x.time===b.time);if(i>=0)a[i]=b;else if(b.time>a.at(-1).time){a.push(b);a.shift()}}}
