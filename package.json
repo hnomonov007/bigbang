@@ -1,6 +1,6 @@
 {
   "name": "bigbang",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "private": true,
   "description": "BIGBANG Market Intelligence - trading app (Android APK + website)",
   "scripts": {
@@ -16,6 +16,8 @@
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.2.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
     "esbuild": "^0.28.2"
   }
 }

@@ -18,4 +18,9 @@ await build({
   entryPoints: ["src/app.js"], bundle: true, format: "iife", platform: "browser",
   target: ["es2020"], minify: true, outfile: "www/app.bundle.js",
 });
+// Shriftlar ilova ichida: internetsiz ham, Google bloklangan joyda ham ishlaydi
+await build({
+  entryPoints: ["src/fonts.css"], bundle: true, minify: true, outfile: "www/fonts.css",
+  loader: { ".woff2": "file" }, assetNames: "fonts/[name]-[hash]",
+});
 console.log("www/ tayyor", cfg.url ? "(server: " + cfg.url + ")" : "(server sozlanmagan: demo rejim)");

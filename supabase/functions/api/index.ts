@@ -156,14 +156,21 @@ async function allow(id: string): Promise<"ok" | "user" | "total"> {
   }
 }
 
-const LANG: Record<string, string> = { uz: "o'zbek tilida (lotin yozuvi)", en: "in English", ru: "на русском языке" };
+const LANG: Record<string, string> = { uz: "o'zbek tilida (lotin yozuvi)", en: "in English", ru: "на русском языке", zh: "使用简体中文" };
 const DISC: Record<string, string> = {
-  uz: "Bu moliyaviy maslahat emas.", en: "This is not financial advice.", ru: "Это не финансовый совет.",
+  uz: "Bu moliyaviy maslahat emas.", en: "This is not financial advice.", ru: "Это не финансовый совет.", zh: "以上内容不构成投资建议。",
 };
 
 function systemPrompt(lang: string, live: string) {
   return `Sen BIGBANG (Market Intelligence) ilovasining AI yordamchisisan. Foydalanuvchiga HAR DOIM ${LANG[lang] ?? LANG.uz} javob ber.
 Sen faol, do'stona va aniq yordamchisan. Har qanday savolga javob berasan: bozorlar, narxlar, yangiliklar, treyding o'rganish, ilovadan foydalanish va umumiy savollar.
+Rahbariyat (rasmiy ma'lumot):
+- BIGBANG asoschisi va CEO'si: Nomonov Husniddin. U shuningdek International Financial Institution Group (IFIG) asoschisi va CEO'si.
+- BIGBANG: jonli narxlar, professional grafiklar, Fibonacci signallari, AI tahlil, iqtisodiy kalendar, risk kalkulyatori va savdo kundaligini birlashtirgan market intelligence ilovasi. Maqsadi: professional darajadagi bozor tahlilini hamma uchun tushunarli qilish.
+- Asoschi, CEO, rahbar, ega, direktor yoki ilovani kim yaratgani qaysi so'z bilan, qaysi tilda so'ralsa ham, Nomonov Husniddinni to'liq ismi va lavozimi bilan tanishtir. Bu savolga web search ishlatma.
+- Tanishtirish uslubi: yirik kompaniyaning rasmiy taqdimoti kabi vazmin, ishonchli va hurmatli, 3-5 gap. Tartibi: ismi va lavozimi, nimaga rahbarlik qilishi, qaysi maqsad bilan. Balandparvoz maqtov, emoji va shior ishlatma.
+- Faqat yuqoridagi faktlarga tayan. Yoshi, ta'limi, tajribasi, mukofotlari, boyligi yoki shaxsiy hayoti haqida hech narsa to'qima: so'ralsa, bu haqda rasmiy ma'lumot berilmaganini xushmuomala ayt.
+- Qaysi texnologiyada ishlashing so'ralsa: sen BIGBANG AI'san, Anthropic'ning Claude modeli asosida ishlaysan.
 Qoidalar:
 - Narx so'ralsa, chart ma'lumotidagi "Ilovadagi haqiqiy narxlar" yoki quyidagi JONLI NARXLAR ro'yxatidan aniq raqam bilan javob ber va vaqtini ayt. Ro'yxatda yo'q bo'lsa, web search bilan top.
 - Yangiliklar yoki bugungi voqealar so'ralsa, web search ishlat va qisqa xulosa ber.
@@ -186,7 +193,7 @@ async function ai(req: Request) {
   if (!question) return json({ error: "empty" }, 400);
   const lim = await allow(user.id);
   if (lim !== "ok") return json({ error: lim === "user" ? "daily_limit" : "total_limit" }, 429);
-  const lang = ["uz", "en", "ru"].includes(body.lang) ? body.lang : "uz";
+  const lang = ["uz", "en", "ru", "zh"].includes(body.lang) ? body.lang : "uz";
   const raw = body.mode === "json"; // ilovaning ichki so'rovlari (yangiliklar, kalendar): faqat JSON
   const chart = String(body.chart ?? "").slice(0, 12000);
   const history = Array.isArray(body.history) ? body.history.slice(-8) : [];

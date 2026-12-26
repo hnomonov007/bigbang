@@ -2,6 +2,7 @@
   "appId": "com.bigbang.markets",
   "appName": "BIGBANG",
   "webDir": "www",
+  "backgroundColor": "#0b1020",
   "android": { "allowMixedContent": false },
   "server": { "androidScheme": "https" }
 }
