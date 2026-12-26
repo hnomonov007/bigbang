@@ -27,7 +27,7 @@ Keyin Actions → "Build APK + Site" → **Run workflow**. Server, sayt va APK a
 - Kripto (BTC, ETH) Binance spot'dan; kumush va neft Binance fyuchersdan (`FUT` belgisi); oltin va valyutalar server orqali Twelve Data'dan, limit tugasa Binance fyuchersdan.
 - US30, NAS100, SPX500 uchun bepul jonli manba yo'q, ilova taxminiy narx ko'rsatmaydi.
 - Bepul Twelve Data tarifi daqiqasiga 8 so'rov beradi, server keshlab ishlatadi.
-- AI: har bir foydalanuvchiga kuniga 40 ta savol (`AI_DAILY_LIMIT` bilan o'zgartiriladi).
+- AI: har bir foydalanuvchiga kuniga 20 ta, hammaga birga 100 ta savol (Supabase secrets: `AI_DAILY_LIMIT`, `AI_TOTAL_LIMIT`).
 
 ## Ishlab chiquvchi uchun
 ```
