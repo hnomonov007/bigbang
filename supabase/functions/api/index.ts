@@ -20,6 +20,8 @@ const TD: Record<string, string> = {
   "USD/JPY": "USD/JPY", "BTC/USD": "BTC/USD", "ETH/USD": "ETH/USD", "WTI": "WTI/USD",
   "US30": "DJI", "NAS100": "NDX", "SPX500": "SPX",
 };
+// Bepul tarifda yo'q simvollar: so'ralmaydi, kredit sarflanmaydi. Tarif oshirilsa TD_LOCKED="" qiling.
+const LOCKED = new Set((Deno.env.get("TD_LOCKED") ?? "XAG/USD,WTI,US30,NAS100,SPX500").split(",").map((s) => s.trim()));
 const IV: Record<string, string> = { M15: "15min", H1: "1h", H4: "4h", D1: "1day" };
 
 const cors = {
@@ -71,9 +73,9 @@ let qBusy: Promise<void> | null = null;
 async function quotes(): Promise<Record<string, Quote>> {
   const now = Date.now();
   const stale = Object.keys(TD)
-    .filter((s) => (unsupported.get(s) ?? 0) < now && (!qStore[s] || now - qStore[s].ts > QUOTE_TTL))
+    .filter((s) => !LOCKED.has(s) && (unsupported.get(s) ?? 0) < now && (!qStore[s] || now - qStore[s].ts > QUOTE_TTL))
     .sort((a, b) => (qStore[a]?.ts ?? 0) - (qStore[b]?.ts ?? 0))
-    .slice(0, Math.max(1, PER_MIN - 3));
+    .slice(0, Math.max(1, PER_MIN - 5)); // 5 kredit chartlar uchun qoladi
   if (stale.length && !qBusy) {
     qBusy = (async () => {
       try {
@@ -93,6 +95,7 @@ async function quotes(): Promise<Record<string, Quote>> {
 
 async function bars(sym: string, tf: string) {
   if (!TD[sym] || !IV[tf]) throw new Error("bad symbol");
+  if (LOCKED.has(sym)) throw new Error("not_in_plan");
   return cached(`bars:${sym}:${tf}`, BARS_TTL, async () => {
     const d = await td(`time_series?symbol=${encodeURIComponent(TD[sym])}&interval=${IV[tf]}&outputsize=320&timezone=UTC`);
     if (!Array.isArray(d.values)) throw new Error("no data");
@@ -131,7 +134,7 @@ function systemPrompt(lang: string, live: string) {
   return `Sen BIGBANG (Market Intelligence) ilovasining AI yordamchisisan. Foydalanuvchiga HAR DOIM ${LANG[lang] ?? LANG.uz} javob ber.
 Sen faol, do'stona va aniq yordamchisan. Har qanday savolga javob berasan: bozorlar, narxlar, yangiliklar, treyding o'rganish, ilovadan foydalanish va umumiy savollar.
 Qoidalar:
-- Narx so'ralsa, quyidagi JONLI NARXLAR ro'yxatidan aniq raqam bilan javob ber va vaqtini ayt. Ro'yxatda yo'q bo'lsa, web search bilan top.
+- Narx so'ralsa, chart ma'lumotidagi "Ilovadagi haqiqiy narxlar" yoki quyidagi JONLI NARXLAR ro'yxatidan aniq raqam bilan javob ber va vaqtini ayt. Ro'yxatda yo'q bo'lsa, web search bilan top.
 - Yangiliklar yoki bugungi voqealar so'ralsa, web search ishlat va qisqa xulosa ber.
 - Faqat signal so'ralganda: 1) trend (EMA va narx strukturasi), 2) impuls va Fibonacci darajalari, 3) yo'nalish (BUY/SELL yoki KUTISH), entry (asosan 50–61.8%), stop loss (78.6% ortida), TP1/TP2/TP3, risk:reward, 4) bekor bo'lish sharti.
 - Tahlil so'ralganda: trend, support/resistance, Fibonacci, RSI, asosiy va muqobil ssenariy.
