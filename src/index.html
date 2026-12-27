@@ -6,6 +6,18 @@
 <title>BIGBANG Market Intelligence</title>
 <meta name="theme-color" content="#f4f5f8">
 <link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BIGBANG">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+// iPhone/iPad: ekran chetigacha chiqadi (Android ilovasi sozlamasi o'zgarmaydi)
+window.IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.IS_APP=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+if(IS_IOS)document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, viewport-fit=cover';
+</script>
 <script src="config.js"></script>
 <script src="app.bundle.js" defer></script>
 <meta name="claude:search" content="BIGBANG is a light, card-based trading app with a Markets home, a news carousel, Calculator, Journal and Signals tiles and a list of your markets with sparklines. Other tabs hold candlestick charts with Fibonacci signals, an AI analyst, an economic calendar and a profile, reached from a floating bottom tab bar. Looks like a clean iOS finance app.">
@@ -19,7 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
 input,select,textarea{width:100%;background:#f6f7f9;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
-.view{display:none;max-width:760px;margin:0 auto;padding:16px 20px 130px}
+.view{display:none;max-width:760px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(130px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 .view.on{display:block}
 #v-charts.on{max-width:1100px}
 .top{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
@@ -161,7 +173,7 @@ label{display:grid;gap:6px;font-size:13px;color:var(--dim);font-weight:500}
 .avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800}
 
 /* Nav */
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,calc(100% - 24px));display:flex;padding:8px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 12px 40px -10px rgba(16,24,40,.28),inset 0 0 0 1px rgba(255,255,255,.7);z-index:20}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));display:flex;padding:8px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 12px 40px -10px rgba(16,24,40,.28),inset 0 0 0 1px rgba(255,255,255,.7);z-index:20}
 nav button{flex:1;display:grid;place-items:center;gap:2px;padding:8px 0;border-radius:999px;font-size:12px;font-weight:600;color:#374151;min-height:62px}
 nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--blue);background:rgba(37,99,235,.09)}
@@ -226,7 +238,7 @@ body.scrolled .sbar{transform:none}
 .quick::-webkit-scrollbar{display:none}
 .quick button{flex:none}
 /* toast */
-#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#0b0d12;color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s var(--ease);z-index:40;box-shadow:var(--sh2);max-width:calc(100% - 40px)}
+#toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#0b0d12;color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s var(--ease);z-index:40;box-shadow:var(--sh2);max-width:calc(100% - 40px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .empty{text-align:center;padding:26px 10px;color:var(--dim)}
 .empty svg{width:72px;height:72px;margin-bottom:8px}
@@ -235,6 +247,11 @@ nav button.on svg{transform:translateY(-1px) scale(1.08)}
 #sheet{animation:none}#sheet.on .panel{animation:up .35s var(--ease)}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 
+.ios{display:grid;grid-template-columns:40px 1fr auto;gap:4px 12px;align-items:center;margin:0 0 16px;padding:14px;border-radius:20px;background:var(--card);box-shadow:var(--sh);text-align:left}
+.ios svg{width:40px;height:40px;padding:8px;border-radius:12px;background:rgba(37,99,235,.1);fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ios b{display:block;font-size:15px;line-height:1.3}.ios p{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--dim)}
+.ios button{width:40px;height:40px;border-radius:50%;color:var(--dim);font-size:16px}
+.au-card .ios{background:var(--bg);box-shadow:none;margin:14px 0 0}
 /* ---- Ochilish animatsiyasi (telefonda) ---- */
 #intro{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:#0b1020;overflow:hidden;color:#fff;font-family:"Plus Jakarta Sans Variable",system-ui,sans-serif;touch-action:manipulation}
 .intro #intro{display:grid}.intro body{overflow:hidden}
@@ -372,7 +389,7 @@ html.dark .mlive{color:#34d399}
 .acc-live{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
 .dotl{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}.acc-live.on .dotl{background:var(--up);box-shadow:0 0 0 4px rgba(16,185,129,.15)}
 /* ---- Auth ---- */
-#auth{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px 18px;background:var(--bg);overflow:auto}
+#auth{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));background:var(--bg);overflow:auto}
 #auth[hidden]{display:none}
 .au-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .au-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
@@ -452,8 +469,9 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
  if(seen||!phone){el.remove();return}
  try{sessionStorage.setItem('bb_intro','1')}catch(e){}
  d.classList.add('intro');
+ var tc=document.querySelector('meta[name=theme-color]');tc.content='#0b1020';
  var done=false,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function end(){if(done)return;done=true;d.classList.remove('intro');el.style.display='grid';el.classList.add('out');setTimeout(function(){el.remove()},520)}
+ function end(){if(done)return;done=true;d.classList.remove('intro');tc.content=d.classList.contains('dark')?'#0a0c11':'#f2f3f6';el.style.display='grid';el.classList.add('out');setTimeout(function(){el.remove()},520)}
  el.addEventListener('click',end);setTimeout(end,calm?900:2750);
 })();
 </script>
@@ -483,6 +501,7 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
  </div>
  <h1 data-t="markets">Markets</h1>
  <p class="greet" id="greet"></p>
+ <div class="iosbox"></div>
  <div class="car" id="car"></div>
  <div class="dots" id="dots"></div>
  <div class="carnote"><span id="newsNote"></span><button type="button" id="newsLoad" data-t="load_news">Real yangiliklarni yuklash</button></div>
@@ -580,7 +599,7 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
  <div class="ver">
   <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="url(#gHalo)"/><g stroke="#f97316" stroke-width="2" stroke-linecap="round"><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M8.7 31.3l4.2-4.2M27.1 12.9l4.2-4.2"/></g><circle cx="20" cy="20" r="7" fill="url(#gCore)"/></svg>
   <b>BIGBANG Market Intelligence</b>
-  <span><span data-t="version"></span> 1.2.0 · build 2026.12.27</span>
+  <span><span data-t="version"></span> 1.2.1 · build 2026.12.27</span>
   <span>© 2026 BIGBANG</span>
  </div>
 </section>
@@ -596,7 +615,7 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
   <h1 class="ab-word">BIG<em>BANG</em></h1>
   <p class="ab-sub">Market Intelligence</p>
   <p class="ab-tag" data-t="ab_tag"></p>
-  <div class="ab-chips"><span><span data-t="version"></span> 1.2.0</span><span>build 2026.12.27</span><span id="abPlat"></span></div>
+  <div class="ab-chips"><span><span data-t="version"></span> 1.2.1</span><span>build 2026.12.27</span><span id="abPlat"></span></div>
  </div>
  <div class="card ab-mission"><span class="ab-k" data-t="ab_mission_t"></span><p data-t="ab_mission"></p></div>
  <div class="ceo">
@@ -698,6 +717,7 @@ html.dark .ab-disc{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,
   <button class="lnk" id="auForgot" type="button" data-t="forgot"></button>
   <p class="au-sw"><span id="auSwT"></span> <button class="lnk" id="auSw" type="button"></button></p>
   <p class="note au-disc" data-t="auth_disc"></p>
+  <div class="iosbox"></div>
  </div>
 </div>
 <script>
@@ -708,7 +728,7 @@ const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.class
 const store={get(k,d){try{const v=localStorage.getItem('bb_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('bb_'+k,JSON.stringify(v))}catch{}}};
 // ---------- Til (i18n) ----------
 const DICT={
-email:['Email','Email','Email'],at_mkt:['bozor narxi','market price','по рынку'],ch_open:['chart ochiq','chart open','график открыт'],sources:['Manbalar','Sources','Источники'],bull:['Bullish','Bullish','Бычий'],bear:['Bearish','Bearish','Медвежий'],q_sr:['Support / Resistance','Support / Resistance','Поддержка / Сопротивление'],
+ios_t:["iPhone'ga ilova qilib o'rnating",'Install on your iPhone','Установите на iPhone'],ios_s:["Safari'da Ulashish belgisini bosing, keyin «Bosh ekranga qo'shish» (Add to Home Screen) ni tanlang.",'In Safari tap Share, then “Add to Home Screen”.','В Safari нажмите «Поделиться», затем «На экран „Домой“».'],email:['Email','Email','Email'],at_mkt:['bozor narxi','market price','по рынку'],ch_open:['chart ochiq','chart open','график открыт'],sources:['Manbalar','Sources','Источники'],bull:['Bullish','Bullish','Бычий'],bear:['Bearish','Bearish','Медвежий'],q_sr:['Support / Resistance','Support / Resistance','Поддержка / Сопротивление'],
 ceo_t:['Asoschi va CEO','Founder & CEO','Основатель и CEO'],ceo_bio:["BIGBANG — Market Intelligence asoschisi, mahsulot g'oyasi va rivojiga rahbarlik qiladi. Shuningdek, International Financial Institution Group (IFIG) asoschisi va bosh direktori.",'Founder of BIGBANG — Market Intelligence, leading its vision and development. Also Founder and CEO of the International Financial Institution Group (IFIG).','Основатель BIGBANG — Market Intelligence, руководит видением и развитием продукта. Также основатель и генеральный директор International Financial Institution Group (IFIG).'],
 account:['Hisob','Account','Аккаунт'],logout:['Hisobdan chiqish','Sign out','Выйти'],password:['Parol','Password','Пароль'],forgot:['Parolni unutdingizmi?','Forgot password?','Забыли пароль?'],
 au_in_t:['Xush kelibsiz','Welcome back','С возвращением'],au_in_s:['BIGBANG hisobingizga kiring','Sign in to your BIGBANG account','Войдите в аккаунт BIGBANG'],au_in_b:['Kirish','Sign in','Войти'],
@@ -807,7 +827,7 @@ lang_name:["o'zbek tilida (lotin yozuvida)",'in English','на русском я
 };
 // 简体中文
 const ZH={
-email:'邮箱',at_mkt:'市价',ch_open:'图表已打开',sources:'来源',bull:'看涨',bear:'看跌',q_sr:'支撑 / 阻力',
+ios_t:'安装到 iPhone',ios_s:'在 Safari 中点击“分享”，然后选择“添加到主屏幕”。',email:'邮箱',at_mkt:'市价',ch_open:'图表已打开',sources:'来源',bull:'看涨',bear:'看跌',q_sr:'支撑 / 阻力',
 account:'账户',logout:'退出登录',password:'密码',forgot:'忘记密码？',
 au_in_t:'欢迎回来',au_in_s:'登录您的 BIGBANG 账户',au_in_b:'登录',au_up_t:'创建账户',au_up_s:'免费注册，即可使用 AI 分析师',au_up_b:'注册',
 au_rs_t:'重置密码',au_rs_s:'我们会向您的邮箱发送重置链接',au_rs_b:'发送链接',au_np_t:'新密码',au_np_s:'请输入您的新密码',au_np_b:'保存',
@@ -858,8 +878,11 @@ function applyLang(){
  $('abSteps').innerHTML=t('ab_steps').map(([b,p],k)=>`<div class="ab-st"><span class="nb">${k+1}</span><div><b>${esc(b)}</b><p>${esc(p)}</p></div></div>`).join('');
  $('abTech').innerHTML=t('ab_tech_rows').map(([k,v])=>`<div class="ab-tr"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
  $('abPriv').innerHTML=t('ab_priv').map(x=>`<div>${esc(x)}</div>`).join('');
- $('abPlat').textContent=window.Capacitor?.isNativePlatform?.()?'Android':'Web';
+ $('abPlat').textContent=window.Capacitor?.isNativePlatform?.()?'Android':window.IS_IOS&&window.IS_APP?'iPhone':'Web';
  if(typeof auRender==='function')auRender();
+ // iPhone'da Safari orqali kirilganda o'rnatish ko'rsatmasi (yopilsa, qayta chiqmaydi)
+ const hint=window.IS_IOS&&!window.IS_APP&&!store.get('ios_hint',0);
+ document.querySelectorAll('.iosbox').forEach(b=>{b.innerHTML=hint?`<div class="ios"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-3.8L16 7M7 11H5.5v9.5h13V11H17"/></svg><div><b>${esc(t('ios_t'))}</b><p>${esc(t('ios_s'))}</p></div><button type="button" aria-label="${esc(t('close'))}">✕</button></div>`:'';b.querySelector('button')?.addEventListener('click',()=>{store.set('ios_hint',1);document.querySelectorAll('.iosbox').forEach(x=>x.innerHTML='')})});
  $('faqList').innerHTML=t('faq_items').map(([q,a])=>`<details class="card qa"><summary>${esc(q)}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>${esc(a)}</p></details>`).join('');
 }
 // ---------- Mavzu ----------
@@ -869,6 +892,7 @@ function applyTheme(){
  const root=document.documentElement,vt=root.dataset.theme;
  const dark=themeOpt==='dark'||(themeOpt==='auto'&&(vt?vt==='dark':mq.matches));
  root.classList.toggle('dark',dark);
+ if(!root.classList.contains('intro'))document.querySelector('meta[name=theme-color]').content=dark?'#0a0c11':'#f2f3f6';
  document.querySelectorAll('[data-theme-opt]').forEach(b=>b.classList.toggle('on',b.dataset.themeOpt===themeOpt));
  if(typeof paint==='function')requestAnimationFrame(()=>paint());
 }
